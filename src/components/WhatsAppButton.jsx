@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 
 export default function StickyContact() {
-  const phoneNumber = "919876543210"; // Replace with your WhatsApp and phone number
+  const whatsappNumber = "91724811136";
+  const callNumber = "91724811146";
   const emailAddress = "info@bharatdesignershow.com"; // Replace with your email
 
   const [progress, setProgress] = useState(0);
@@ -29,7 +30,7 @@ export default function StickyContact() {
 
   return (
     <div
-      className="fixed right-0 top-[64%] z-50 flex -translate-y-1/2 flex-col items-end gap-1 sm:gap-2"
+      className="fixed right-0 top-[74%] sm:top-[64%] z-50 flex -translate-y-1/2 flex-col items-end gap-1 sm:gap-2"
       style={{ fontFamily: '"Manrope", Arial, sans-serif' }}
     >
       <style>{`
@@ -42,7 +43,7 @@ export default function StickyContact() {
 
       {/* WhatsApp */}
       <a
-        href={`https://wa.me/${phoneNumber}?text=Hello!%20I%20would%20like%20to%20know%20more%20about%20Bharat%20Designer%20Show.`}
+        href={`https://wa.me/${whatsappNumber}?text=Hello!%20I%20would%20like%20to%20know%20more%20about%20Bharat%20Designer%20Show.`}
         target="_blank"
         rel="noopener noreferrer"
         className={tab}
@@ -57,7 +58,7 @@ export default function StickyContact() {
       </a>
 
       {/* Call */}
-      <a href={`tel:+${phoneNumber}`} className={tab} aria-label="Call us">
+      <a href={`tel:+${callNumber}`} className={tab} aria-label="Call us">
         <span className={label}>Call us</span>
         <span className={icon}>
           <svg className="h-4 w-4 sm:h-5 sm:w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
