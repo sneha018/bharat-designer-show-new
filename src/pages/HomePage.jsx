@@ -913,7 +913,7 @@ function HomePage() {
       <div className="bds-b bg-black font-normal text-white">
         {/* ═════ HERO: same layout, now with a spotlight, a 3-column wall that leans with the mouse,
                  a live Season 04 card and quick stats ═════ */}
-        <section
+      <section
           ref={heroRef}
           onPointerMove={onHeroMove}
           onPointerLeave={onHeroLeave}
@@ -929,7 +929,7 @@ function HomePage() {
           <div data-scroll-item data-speed="0.05" className="relative z-10 order-2 flex flex-col justify-center px-5 pb-12 pt-8 md:order-1 md:px-12 md:pt-24 lg:px-16">
             <p className="mb-5 inline-flex w-fit items-center gap-2 rounded-full border border-[#d4af37]/40 bg-black/50 py-1.5 pl-1.5 pr-4 text-[10px] font-bold uppercase tracking-[0.35em] text-[#f5d35e] backdrop-blur">
               <span className="bds-gold-bg flex h-5 w-5 items-center justify-center rounded-full text-[9px] text-black">✦</span>
-              Dreamz Production House presents
+              Dreamz production house pvt Ltd
             </p>
             <h1 data-reveal="" className="bds-d text-5xl uppercase leading-[.96] sm:text-6xl md:text-7xl">
               <Chars text="Bharat" start={150} />
@@ -1649,22 +1649,22 @@ function HomePage() {
         </section>
 
         {/* ═════ 8 · ORGANISER ═════ */}
-        <section className="bds-gold-border relative overflow-hidden border-t bg-black px-5 py-16 md:px-10 md:py-24" aria-label="Organised by Dreamz Production House">
+       <section className="bds-gold-border relative overflow-hidden border-t bg-black px-5 py-16 md:px-10 md:py-24" aria-label="Organised by Dreamz production house pvt Ltd">
           <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[auto_1fr]">
             <div className="relative mx-auto h-44 w-44 md:h-56 md:w-56">
-              <RingText text="Dreamz Production House ✦ New Delhi ✦ " size={224} className="bds-ring absolute inset-0 h-full w-full text-[#f5d35e]" />
-              <img src={dreamzLogo} alt="Dreamz Production House logo" className="absolute inset-[22%] h-[56%] w-[56%] rounded-full border border-[#d4af37]/60 object-cover" />
+              <RingText text="Dreamz production house pvt Ltd ✦ New Delhi ✦ " size={224} className="bds-ring absolute inset-0 h-full w-full text-[#f5d35e]" />
+              <img src={dreamzLogo} alt="Dreamz production house pvt Ltd logo" className="absolute inset-[22%] h-[56%] w-[56%] rounded-full border border-[#d4af37]/60 object-cover" />
             </div>
             <div>
               <Eyebrow reduced={reduced}>Organised by</Eyebrow>
-              <h2 data-reveal="" className="bds-d mt-3 text-4xl uppercase leading-[.96] sm:text-5xl md:text-6xl">
+              <h2 data-reveal="" className="bds-d mt-3 text-3xl uppercase leading-[.98] sm:text-4xl md:text-5xl">
                 <Split text="Dreamz" />
-                <Split text="Production House" gold start={1} />
+                <Split text="production house pvt Ltd" gold start={1} />
               </h2>
               <p className="mt-4 max-w-2xl text-sm font-light leading-7 text-white/65 md:text-base">
                 A New Delhi event management and talent company, and the team behind every season of Bharat Designer Show.
               </p>
-              <ul className="mt-6 flex flex-wrap gap-2" aria-label="What Dreamz Production House does">
+              <ul className="mt-6 flex flex-wrap gap-2" aria-label="What Dreamz production house pvt Ltd does">
                 {dreamzServices.map((sv) => (
                   <li key={sv} className="rounded-full border border-white/15 px-4 py-2 text-xs uppercase tracking-wider text-white/80 transition hover:border-[#c99824]/70 hover:text-[#f5d35e]">
                     {sv}
@@ -1678,7 +1678,7 @@ function HomePage() {
               <div className="mt-7 flex flex-wrap gap-3">
                 {DREAMZ_SITE ? (
                   <a href={DREAMZ_SITE} target="_blank" rel="noopener noreferrer" className="bds-gold-bg rounded-full px-7 py-3.5 text-sm font-medium text-black transition hover:brightness-110">
-                    Visit Dreamz Production House
+                    Visit Dreamz production house pvt Ltd
                   </a>
                 ) : null}
                 {socials.map(([label, url]) => (
