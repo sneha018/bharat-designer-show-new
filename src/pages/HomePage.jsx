@@ -37,6 +37,9 @@ const pickedRampPhotos = [
   '/hero/_Y7A7024.JPG',
   '/hero/_Y7A7029.JPG',
   '/hero/s3r1.JPG',
+  '/hero/s40.JPG',
+
+ 
   '/hero/s3r2.JPG',
   '/hero/s3r6.JPG',
   '/hero/s32.JPG',
@@ -97,22 +100,38 @@ const seasons = [
 
 const heroImages = [
   '/hero/saa5.JPG',
+      '/hero/s43.JPG',
+
   '/hero/saa4.JPG',
   '/hero/saa8.JPG',
+  
   '/hero/sbb3.JPG',
+  
   '/hero/s3a.JPG',
   '/hero/season31.JPG',
-  '/hero/230A1374.jpg',
-  '/hero/230A1849.JPG',
+   '/hero/s40.JPG',
   '/hero/sa2.JPG',
+  '/hero/230A1374.jpg',
+  
+    '/hero/IMG_6336 (1).JPG',
+    '/hero/230A1992.JPG',
+
+ 
   '/hero/sa3.JPG',
+      '/hero/s44.JPG',
+
   '/hero/s32.JPG',
   '/hero/s33.JPG',
   '/hero/s34.JPG',
   '/hero/s35.JPG',
   '/hero/s37.JPG',
   '/hero/s310.JPG',
-  '/hero/IMG_6336 (1).JPG',
+        '/hero/s45.JPG',
+
+
+  
+
+ 
 ].map((path) => encodeURI(path));
 const colA = heroImages.filter((_, idx) => idx % 2 === 0);
 const colB = heroImages.filter((_, idx) => idx % 2 !== 0);
@@ -1027,7 +1046,7 @@ function HomePage() {
             >
               <img
                 ref={refs.zoomImg}
-                src={aboutRunwayImg}
+                src="/hero/r2.jpeg"
                 alt="Bharat Designer Show Runway"
                 className="h-full w-full object-cover object-top"
                 style={{ transform: reduced ? 'none' : 'scale(1.35)', willChange: 'transform' }}
