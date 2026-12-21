@@ -2,15 +2,12 @@ import React, { useState, useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Lenis from '@studio-freight/lenis';
 import { gsap } from 'gsap';
-// 1. Import HelmetProvider to enable SEO meta tags
-import { HelmetProvider } from 'react-helmet-async';
 
 // --- Import Components ---
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import CustomCursor from './components/CustomCursor.jsx';
 import Preloader from './components/Preloader.jsx';
-// 2. Import the new Meta component
 import Meta from './components/Meta.jsx';
 import WhatsAppButton from './components/WhatsAppButton.jsx';
 
@@ -39,25 +36,32 @@ import BackstageManagersPage from './pages/BackstageManagersPage.jsx';
 import StylistsPage from './pages/StylistsPage.jsx';
 import RegistrationPage from './pages/RegistrationPage.jsx';
 
-
 const App = () => {
   const [isLoaded, setIsLoaded] = useState(false);
   const contentRef = useRef(null);
 
   useEffect(() => {
     const lenis = new Lenis();
+    let frameId;
+
     function raf(time) {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      frameId = requestAnimationFrame(raf);
     }
-    requestAnimationFrame(raf);
+
+    frameId = requestAnimationFrame(raf);
     gsap.set(contentRef.current, { autoAlpha: 0 });
+
+    return () => {
+      cancelAnimationFrame(frameId);
+      lenis.destroy();
+    };
   }, []);
 
   const handleLoadComplete = () => {
     setIsLoaded(true);
   };
-  
+
   useEffect(() => {
     if (isLoaded) {
       gsap.to(contentRef.current, {
@@ -84,7 +88,7 @@ const App = () => {
     case '/news': Component = NewsPage; break;
     case '/privacy': Component = PrivacyPage; break;
     case '/terms': Component = TermsPage; break;
-    case '/season1': Component = Season1; break; 
+    case '/season1': Component = Season1; break;
     case '/season2': Component = Season2; break;
     case '/season3': Component = Season3; break;
 
@@ -96,55 +100,51 @@ const App = () => {
     // case '/led-visuals': Component = LedVisualsPage; break;
     case '/stylists': Component = StylistsPage; break;
     case '/registration': Component = RegistrationPage; break;
-    
+
     default: Component = HomePage;
   }
 
   const pageVariants = {
-    initial: { opacity: 0, x: "-20%", scale: 0.95 },
+    initial: { opacity: 0, x: '-20%', scale: 0.95 },
     in: { opacity: 1, x: 0, scale: 1 },
-    out: { opacity: 0, x: "20%", scale: 0.95 },
+    out: { opacity: 0, x: '20%', scale: 0.95 },
   };
 
   const pageTransition = {
-    type: "tween",
-    ease: "anticipate",
+    type: 'tween',
+    ease: 'anticipate',
     duration: 0.6,
   };
 
-  // 3. Wrap the entire application in HelmetProvider
   return (
-    <HelmetProvider>
-      <div className="page-wrapper">
-        {/* 4. Add default Meta tags for the whole site. These can be overridden by individual pages. */}
-        <Meta />
-        <CustomCursor />
-        <WhatsAppButton />
-        {!isLoaded && <Preloader onComplete={handleLoadComplete} />}
+    <div className="page-wrapper">
+      <Meta />
+      <CustomCursor />
+      <WhatsAppButton />
+      {!isLoaded && <Preloader onComplete={handleLoadComplete} />}
 
-        <div ref={contentRef} style={{ visibility: 'hidden' }}>
-          <Header />
-          <main>
-            <div className="page-transition-wrapper">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={location.pathname}
-                  className="page-transition-motion-div"
-                  initial="initial"
-                  animate="in"
-                  exit="out"
-                  variants={pageVariants}
-                  transition={pageTransition}
-                >
-                  <Component />
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </main>
-          <Footer />
-        </div>
+      <div ref={contentRef} style={{ visibility: 'hidden' }}>
+        <Header />
+        <main>
+          <div className="page-transition-wrapper">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={location.pathname}
+                className="page-transition-motion-div"
+                initial="initial"
+                animate="in"
+                exit="out"
+                variants={pageVariants}
+                transition={pageTransition}
+              >
+                <Component />
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </main>
+        <Footer />
       </div>
-    </HelmetProvider>
+    </div>
   );
 };
 
