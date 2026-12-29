@@ -399,10 +399,11 @@ function useScrollEngine(r, reduced) {
         const p = clamp(-zoomR.top / Math.max(1, zoomR.height - vh));
         const g = clamp(p / 0.7); // growth finishes at 70%
         const e = 1 - Math.pow(1 - g, 3);
-        const insetY = (1 - e) * 26;
+        const top = (1 - e) * (vw < 768 ? 14 : 15); // empty space above the small photo
+        const bottom = (1 - e) * (vw < 768 ? 18 : 21); // and below it
         const insetX = (1 - e) * (vw < 768 ? 14 : 34);
         const round = (1 - e) * 28;
-        if (r.zoomFrame.current) r.zoomFrame.current.style.clipPath = `inset(${insetY.toFixed(2)}% ${insetX.toFixed(2)}% round ${round.toFixed(1)}px)`;
+        if (r.zoomFrame.current) r.zoomFrame.current.style.clipPath = `inset(${top.toFixed(2)}% ${insetX.toFixed(2)}% ${bottom.toFixed(2)}% round ${round.toFixed(1)}px)`;
         if (r.zoomImg.current) r.zoomImg.current.style.transform = `translate3d(0, ${((1 - e) * (vw < 768 ? 13 : -4)).toFixed(2)}%, 0) scale(${(1.35 - 0.35 * e).toFixed(4)})`; // a small shift keeps the face clear of the words
         if (r.zoomL.current) {
           r.zoomL.current.style.transform = `translate3d(${(-e * 60).toFixed(2)}vw,0,0)`;
@@ -952,7 +953,7 @@ function HomePage() {
                 [String(testimonials.length).padStart(2, '0'), 'Star guests'],
                 ['04', 'Next: New Delhi'],
               ].map(([num, label]) => (
-                <div key={label} className="px-3 first:pl-0">
+                <div key={label} className="flex flex-col justify-between px-3 first:pl-0">
                   <dt className="text-xs font-light uppercase tracking-wider text-white/55">{label}</dt>
                   <dd>
                     <CountUp value={num} reduced={reduced} className="bds-d bds-gold-text text-2xl md:text-3xl" />
@@ -1013,12 +1014,12 @@ function HomePage() {
           </a>
         </section>
 
-        {/* ═════ TICKER ═════ */}
+        {/* ═════ TICKER: only the upcoming show ═════ */}
         <div className="bds-gold-border shrink-0 overflow-hidden border-y bg-black py-3 text-[#e8be48]" aria-hidden="true">
           <div className="bds-track flex w-max gap-10 whitespace-nowrap" style={{ animation: 'bds-tick 30s linear infinite' }}>
             {[0, 1, 2, 3, 4, 5].map((k) => (
               <span key={k} className="bds-d text-lg uppercase md:text-xl">
-                Noida Film City · Jan 2025 ✦ Noida Film City · Oct 2025 ✦ New Delhi · Oct 2026 ✦ Upcoming Show: New Delhi · April ✦ Dreamz Production House ✦
+                Upcoming Show ✦ Bharat Designer Show Season 4 ✦ New Delhi · April ✦ Designer registrations open ✦
               </span>
             ))}
           </div>
@@ -1032,7 +1033,7 @@ function HomePage() {
             <div
               ref={refs.zoomFrame}
               className={reduced ? 'relative h-[80svh]' : 'absolute inset-0'}
-              style={reduced ? undefined : { clipPath: 'inset(26% 34% round 28px)', willChange: 'clip-path' }}
+              style={reduced ? undefined : { clipPath: 'inset(15% 14% 18% round 28px)', willChange: 'clip-path' }}
             >
               <img
                 ref={refs.zoomImg}
