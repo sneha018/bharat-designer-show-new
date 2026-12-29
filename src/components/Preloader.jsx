@@ -1,127 +1,112 @@
-import React, { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
+import React, { useEffect, useState } from 'react';
+/* the same logo as the menu */
+import logo from '../assets/images/bharat-logo.png';
 
-// 1. Import the logo locally from your assets folder
-import logoUrl from '../assets/images/bharat-logo.png';
+/* ═════ SETTINGS ═════ */
+const MIN_TIME = 1900; // shortest time on screen (milliseconds)
+const MAX_TIME = 4000; // never longer than this, even on slow internet
+const FADE_TIME = 600;
+const ONCE_PER_VISIT = true; // true = first page of a visit and on refresh, false = every page load
 
-// 2. The old, broken URL has been removed.
-// const logoUrl = 'https://kopinfotech.com/projects/BDS2/assests/images/bharat-logo.png';
+const KEY = 'bds-loader-seen';
 
-/**
- * A preloader component with a more dynamic open/close animation.
- * @param {object} props - The component props.
- * @param {function} props.onComplete - A callback function to run when the animation finishes.
- */
-function Preloader({ onComplete }) {
-  // Refs for the elements we'll be animating
-  const preloaderRef = useRef(null);
-  const logoRef = useRef(null);
-  const topPanelRef = useRef(null);
-  const bottomPanelRef = useRef(null);
+function alreadySeen() {
+  if (!ONCE_PER_VISIT) return false;
+  try {
+    /* a refresh (F5) always shows the loader again */
+    if (performance.getEntriesByType('navigation')[0]?.type === 'reload') return false;
+    return sessionStorage.getItem(KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function Preloader(props) {
+  /* 'show' → 'leave' (fading) → 'done' (removed) */
+  const [step, setStep] = useState(() => (alreadySeen() ? 'done' : 'show'));
+
+  /* leave when the page has loaded, but not before MIN_TIME or after MAX_TIME */
+  useEffect(() => {
+    if (step !== 'show') return undefined;
+    let minPassed = false;
+    let loaded = document.readyState === 'complete';
+    const leave = () => {
+      try {
+        sessionStorage.setItem(KEY, '1');
+      } catch {
+        /* private window: the loader just shows again */
+      }
+      setStep('leave');
+    };
+    const onLoad = () => {
+      loaded = true;
+      if (minPassed) leave();
+    };
+    const minTimer = setTimeout(() => {
+      minPassed = true;
+      if (loaded) leave();
+    }, MIN_TIME);
+    const maxTimer = setTimeout(leave, MAX_TIME);
+    window.addEventListener('load', onLoad);
+    return () => {
+      clearTimeout(minTimer);
+      clearTimeout(maxTimer);
+      window.removeEventListener('load', onLoad);
+    };
+  }, [step]);
 
   useEffect(() => {
-    // Ensure the onComplete function is a function before using it
-    const onAnimationComplete = typeof onComplete === 'function' ? onComplete : () => {};
+    if (step !== 'leave') return undefined;
+    const t = setTimeout(() => setStep('done'), FADE_TIME);
+    return () => clearTimeout(t);
+  }, [step]);
 
-    // Set up the GSAP timeline for the animations
-    const tl = gsap.timeline({
-      onComplete: onAnimationComplete,
+  /* tell App.jsx that the loader is finished, whatever name it uses for that function
+     (onComplete, onFinish, setLoading ...) */
+  useEffect(() => {
+    if (step !== 'done') return;
+    Object.values(props).forEach((fn) => {
+      if (typeof fn === 'function') fn(false);
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step]);
 
-    // --- Animation Sequence ---
-    tl
-      // 1. Panels slide away to reveal the logo
-      .to([topPanelRef.current, bottomPanelRef.current], {
-        height: 0,
-        duration: 1.2,
-        ease: 'power3.inOut',
-      })
-      // 2. Logo fades and scales in at the same time
-      .fromTo(logoRef.current, 
-        { opacity: 0, scale: 0.9 },
-        { opacity: 1, scale: 1, duration: 0.8, ease: 'power2.out' },
-        "-=0.8" // Start this animation 0.8s before the previous one ends
-      )
-      // 3. Hold the logo for a moment
-      .to(logoRef.current, {
-        duration: 0.75,
-      })
-      // 4. Fade out the logo
-      .to(logoRef.current, {
-        opacity: 0,
-        duration: 0.5,
-        ease: 'power2.in',
-      })
-      // 5. Fade out the entire preloader to reveal the page
-      .to(preloaderRef.current, {
-        opacity: 0,
-        duration: 0.8,
-        ease: 'power3.inOut',
-      })
-      // 6. Hide the preloader completely after the animation
-      .set(preloaderRef.current, {
-        autoAlpha: 0,
-      });
+  /* the page behind does not scroll while the loader is up */
+  useEffect(() => {
+    if (step !== 'show') return undefined;
+    const before = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    return () => {
+      document.documentElement.style.overflow = before;
+    };
+  }, [step]);
 
-  }, [onComplete]);
+  if (step === 'done') return null;
 
   return (
-    <>
-      {/* Encapsulated styles for the new preloader structure */}
-      <style>
-        {`
-          .preloader {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 10000;
-            background-color: transparent; /* Background is now on the panels */
-          }
+    <div
+      role="status"
+      aria-label="Loading Bharat Designer Show"
+      className="fixed inset-0 z-[99999] flex flex-col items-center justify-center bg-black"
+      style={{ opacity: step === 'leave' ? 0 : 1, transition: `opacity ${FADE_TIME}ms ease`, pointerEvents: step === 'leave' ? 'none' : 'auto' }}
+    >
+      <style>{`
+        @keyframes ld-reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+        @keyframes ld-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+        .ld-logo { animation: ld-reveal ${MIN_TIME - 300}ms cubic-bezier(.65,0,.35,1) both; }
+        .ld-line { transform-origin: left; animation: ld-line ${MIN_TIME - 300}ms cubic-bezier(.65,0,.35,1) both; background-image: linear-gradient(115deg, #8a5c10 0%, #b98320 22%, #f3d568 50%, #c99824 76%, #8f6212 100%); }
+        @media (prefers-reduced-motion: reduce) { .ld-logo, .ld-line { animation: none; } }
+      `}</style>
 
-          .preloader-panel {
-            position: absolute;
-            left: 0;
-            width: 100%;
-            height: 50vh; /* Each panel takes half the screen */
-            background-color: #000;
-            z-index: 10001;
-          }
-
-          .preloader-panel.top {
-            top: 0;
-          }
-
-          .preloader-panel.bottom {
-            bottom: 0;
-          }
-
-          .preloader-logo {
-            width: 180px;
-            height: auto;
-            z-index: 10002; /* Ensure logo is above panels during reveal */
-            opacity: 0; /* Initially hidden */
-          }
-
-          @media (max-width: 768px) {
-            .preloader-logo {
-              width: 140px;
-            }
-          }
-        `}
-      </style>
-      <div ref={preloaderRef} className="preloader">
-        {/* The two sliding panels */}
-        <div ref={topPanelRef} className="preloader-panel top"></div>
-        <div ref={bottomPanelRef} className="preloader-panel bottom"></div>
-
-        <img ref={logoRef} src={logoUrl} alt="Bharat Designer Show Logo" className="preloader-logo" />
+      {/* a faint logo, and the bright one filling in from left to right */}
+      <div className="relative">
+        <img src={logo} alt="" className="h-28 w-auto max-w-[78vw] object-contain opacity-20 md:h-40" />
+        <img src={logo} alt="" className="ld-logo absolute inset-0 h-full w-full object-contain" />
       </div>
-    </>
+      <div className="mt-9 h-[2px] w-44 bg-white/15 md:mt-11 md:w-60">
+        <div className="ld-line h-full w-full" />
+      </div>
+    </div>
   );
 }
 

@@ -6,7 +6,7 @@ const PHONES = [
   { display: '+91 72481 11136', e164: '917248111136' },
   { display: '+91 72481 11146', e164: '917248111146' },
 ];
-const emailAddress = 'info@bharatdesignershow.com'; // Replace with your real email
+const emailAddress = 'bharatdesigners26@gmail.com'; // Replace with your real email
 const FACEBOOK = ''; // add your Facebook page link to show the icon
 
 const columns = [
@@ -106,7 +106,7 @@ function Footer() {
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-[#f5d35e]">Next season</p>
             <h2 className="bfm-d mt-3 text-4xl font-medium leading-tight md:text-6xl">
-              Season 04 · <span className="bfm-gold-text italic">Mumbai, April</span>
+              Season 04 · <span className="bfm-gold-text whitespace-nowrap italic">New Delhi, April</span>
             </h2>
           </div>
           <div className="flex flex-wrap gap-3">

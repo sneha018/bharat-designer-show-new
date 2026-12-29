@@ -1,257 +1,59 @@
-import React from "react";
-import Meta from "../components/Meta.jsx";
+import React from 'react';
+import Meta from '../components/Meta.jsx';
 
-const backstageManagers = [
-  {
-    name: "Manager Name",
-    role: "Show Flow",
-    description:
-      "Coordinating backstage timing and helping each runway segment stay on schedule.",
-    image: "/images/backstage-managers/manager-1.jpg",
-  },
-  {
-    name: "Manager Name",
-    role: "Designer & Look Coordination",
-    description:
-      "Keeping collections, looks, and designer requirements organized backstage.",
-    image: "/images/backstage-managers/manager-2.jpg",
-  },
-  {
-    name: "Manager Name",
-    role: "Dressing & Changeovers",
-    description:
-      "Supporting quick changes and smooth transitions between runway looks.",
-    image: "/images/backstage-managers/manager-3.jpg",
-  },
+const HERO = '/hero/_Y7A7857.JPG'; // the wide photo at the top: any wide photo from the public folder
+
+/* ═══════════════════════════════ THE TEAM ═══════════════════════════════
+   Photos are in public/showdirecrors. If a face is cut, change `focus`:
+   a smaller second number shows more of the top. `zoom` brings the person closer (1 is the full photo). */
+const managers = [
+  { name: 'Masoom', image: '/showdirecrors/masoom.jpeg', focus: '50% 15%', zoom: 1 },
+  { name: 'Vinu Mishra', image: '/showdirecrors/vinu.jpeg', focus: '50% 15%', zoom: 1 },
 ];
 
-function useContinuousScrollMotion() {
-  const pageRef = React.useRef(null);
-  const [progress, setProgress] = React.useState(0);
-
-  React.useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    let rafId = null;
-
-    const updateMotion = () => {
-      const vh = window.innerHeight || 1;
-      const docHeight = document.documentElement.scrollHeight - vh;
-      const scrollY = window.scrollY;
-
-      setProgress(
-        docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0
-      );
-
-      const items = document.querySelectorAll("[data-scroll-item]");
-      items.forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        const speed = parseFloat(el.getAttribute("data-speed") || "0.06");
-        const axis = el.getAttribute("data-axis") || "y";
-        const centerOffset = rect.top + rect.height * 0.5 - vh * 0.5;
-        const clamped = Math.max(-vh, Math.min(vh, centerOffset));
-        const shift = -clamped * speed;
-
-        if (axis === "x") {
-          el.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0)`;
-        } else {
-          el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
-        }
-      });
-
-      rafId = null;
-    };
-
-    const handleScroll = () => {
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(updateMotion);
-      }
-    };
-
-    updateMotion();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", handleScroll, { passive: true });
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleScroll);
-      if (rafId) window.cancelAnimationFrame(rafId);
-    };
-  }, []);
-
-  return { pageRef, progress };
-}
-
-export default function BackstageManagersPage() {
-  const { pageRef, progress } = useContinuousScrollMotion();
-
+function BackstageManagersPage() {
   return (
     <>
-      <Meta
-        title="Backstage Managers | Bharat Designer Show"
-        description="Meet the team coordinating show flow, designer collections, and backstage preparations at Bharat Designer Show."
-      />
+      <Meta title="Backstage Managers | Bharat Designer Show" description="Masoom and Vinu Mishra, the backstage managers of Bharat Designer Show." />
 
       <style>{`
-        .bds-gold-bg {
-          background-image: linear-gradient(115deg, #6e470b 0%, #9e6b14 22%, #f5d35e 48%, #c99824 72%, #7d520d 100%);
-        }
-        .bds-gold-text {
-          background-image: linear-gradient(115deg, #9c6a13 0%, #f7dc72 48%, #c59320 100%);
-          -webkit-background-clip: text;
-          background-clip: text;
-          color: transparent;
-        }
-        .bds-gold-border {
-          border-color: rgba(217, 167, 56, 0.45);
-        }
-
-        [data-scroll-item] {
-          transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-          will-change: transform;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          [data-scroll-item] { transform: none !important; transition: none !important; }
-        }
+        .bm-card img { transition: scale .8s cubic-bezier(.16,1,.3,1); }
+        .bm-card:hover img { scale: 1.04; }
+        .bm-name::after { content: ''; display: block; width: 28px; height: 2px; margin-top: 12px; background: #f5d35e; transition: width .5s cubic-bezier(.16,1,.3,1); }
+        .bm-card:hover .bm-name::after { width: 84px; }
+        @media (prefers-reduced-motion: reduce) { .bm-card img, .bm-name::after { transition: none; } .bm-card:hover img { scale: 1; } }
       `}</style>
 
-      {/* Top Scroll Progress Line */}
-      <div className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] bg-white/10">
-        <div
-          className="bds-gold-bg h-full transition-[width] duration-100 ease-out"
-          style={{ width: `${progress}%` }}
-        />
-      </div>
-
-      <main ref={pageRef} className="min-h-screen bg-black text-white">
-        <section className="relative flex min-h-[58vh] items-end overflow-hidden px-5 pb-12 pt-28 sm:px-10 md:min-h-[68vh] md:px-16 md:pb-16">
-          <img
-            src="/images/backstage-managers/backstage-banner.jpg"
-            alt="Backstage preparations before a fashion show"
-            className="absolute inset-0 h-full w-full object-cover opacity-45"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
-
-          <div
-            data-scroll-item
-            data-speed="0.05"
-            className="relative z-10 mx-auto w-full max-w-7xl"
-          >
-            <p className="bds-gold-text mb-5 text-[10px] font-semibold uppercase tracking-[0.4em]">
-              Bharat Designer Show / Team
-            </p>
-            <h1 className="text-5xl font-bold uppercase leading-[0.9] sm:text-7xl md:text-8xl">
-              Behind
+      <main className="bg-black pb-16 text-white md:pb-24">
+        {/* ═════ HERO: one photo edge to edge, the title in a black corner that opens into the page ═════ */}
+        <section className="relative pt-[72px] md:pt-0">
+          <img src={HERO} alt="Models in gold and ivory on the Bharat Designer Show stage" className="aspect-[3/2] w-full object-cover object-[50%_35%] md:aspect-auto md:h-[80svh] md:min-h-[460px]" />
+          <div className="relative -mt-12 w-fit bg-black pl-4 pr-7 pt-6 md:-mt-[8.5rem] md:pl-10 md:pr-14 md:pt-9 lg:pl-16">
+            <h1 className="text-[2.7rem] font-bold leading-[0.95] tracking-tighter md:text-7xl lg:text-8xl">
+              Backstage
               <br />
-              <span className="bds-gold-text font-light italic">
-                the scenes
-              </span>
+              <span className="text-[#f5d35e]">Managers</span>
             </h1>
-            <p className="mt-5 max-w-md text-sm leading-6 text-white/65">
-              Meet the people keeping every backstage detail moving before the
-              lights come up.
-            </p>
           </div>
         </section>
 
-        <section className="border-b border-white/10 px-5 py-12 sm:px-10 md:px-16 md:py-16">
-          <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-2 md:items-end">
-            <div data-scroll-item data-speed="0.04">
-              <p className="bds-gold-text mb-3 text-[10px] font-semibold uppercase tracking-[0.4em]">
-                Precision in motion
-              </p>
-              <h2 className="text-3xl font-bold uppercase tracking-tight sm:text-5xl">
-                Every moment, in sync
-              </h2>
-            </div>
-            <p
-              data-scroll-item
-              data-speed="-0.04"
-              className="max-w-lg text-sm leading-7 text-white/55 md:justify-self-end"
-            >
-              From show flow to quick changes, our backstage team works with
-              models and designers to help each collection make its runway
-              entrance on time.
-            </p>
-          </div>
-        </section>
-
-        <section className="px-5 py-14 sm:px-10 md:px-16 md:py-20">
-          <div className="mx-auto max-w-7xl">
-            <div
-              data-scroll-item
-              data-speed="0.03"
-              className="mb-8 flex items-end justify-between border-b border-white/15 pb-5"
-            >
-              <div>
-                <p className="bds-gold-text mb-3 text-[10px] font-semibold uppercase tracking-[0.4em]">
-                  The crew
-                </p>
-                <h2 className="text-3xl font-bold uppercase sm:text-5xl">
-                  Backstage team
-                </h2>
-              </div>
-              <span className="bds-gold-text text-xs">
-                {String(backstageManagers.length).padStart(2, "0")} Team members
-              </span>
-            </div>
-
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {backstageManagers.map((manager, index) => (
-                <article
-                  key={`${manager.role}-${index}`}
-                  data-scroll-item
-                  data-speed={index % 2 === 0 ? "0.04" : "-0.04"}
-                  className="bds-gold-border group border bg-[#0a0a0a]"
-                >
-                  <div className="relative aspect-[4/5] overflow-hidden bg-zinc-900">
-                    <img
-                      src={manager.image}
-                      alt={`${manager.name}, ${manager.role}`}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                    <span className="bds-gold-text absolute bottom-4 left-4 text-xs uppercase tracking-[0.25em]">
-                      0{index + 1}
-                    </span>
-                  </div>
-
-                  <div className="p-5">
-                    <p className="bds-gold-text text-[10px] font-semibold uppercase tracking-[0.3em]">
-                      {manager.role}
-                    </p>
-                    <h3 className="mt-2 text-xl font-semibold uppercase">
-                      {manager.name}
-                    </h3>
-                    <p className="mt-3 text-sm leading-6 text-white/55">
-                      {manager.description}
-                    </p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="border-t border-white/10 bg-[#0a0a0a] px-5 py-14 text-center sm:px-10 md:px-16">
-          <div data-scroll-item data-speed="0.04">
-            <p className="bds-gold-text text-[10px] font-semibold uppercase tracking-[0.35em]">
-              Show enquiries
-            </p>
-            <h2 className="mt-3 text-2xl font-semibold uppercase sm:text-3xl">
-              Let’s bring the show together
-            </h2>
-            <a
-              href="/contact"
-              className="bds-gold-bg mt-6 inline-block px-7 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-black transition hover:brightness-110"
-            >
-              Contact us <span aria-hidden="true">↗</span>
-            </a>
-          </div>
+        {/* ═════ THE TWO MANAGERS: boxes of exactly the same size ═════ */}
+        <section className="mt-6 grid gap-9 px-4 md:mt-8 md:gap-12 md:px-10 lg:mt-14 lg:grid-cols-[1fr_1.9fr] lg:gap-16 lg:px-16">
+          <p className="max-w-sm text-lg leading-relaxed text-white/80 md:text-xl">They run everything behind the curtain, so every model walks out on time.</p>
+          <ul className="grid max-w-[1040px] grid-cols-2 gap-3 md:gap-7">
+            {managers.map((m) => (
+              <li key={m.name} className="bm-card">
+                <div className="aspect-[4/5] overflow-hidden bg-[#111]">
+                  <img src={m.image} alt={`${m.name}, backstage manager`} loading="lazy" className="h-full w-full object-cover" style={{ objectPosition: m.focus, transform: `scale(${m.zoom})`, transformOrigin: m.focus }} />
+                </div>
+                <h2 className="bm-name mt-4 text-xl font-bold leading-tight tracking-tight md:mt-5 md:text-3xl">{m.name}</h2>
+              </li>
+            ))}
+          </ul>
         </section>
       </main>
     </>
   );
 }
+
+export default BackstageManagersPage;

@@ -8,10 +8,25 @@ const PHONES = [
   { label: 'Alternate', display: '+91 72481 11146', e164: '917248111146' },
 ];
 const WHATSAPP_TO = PHONES[0].e164; // the form opens a WhatsApp chat to this number
-const ADDRESS = 'C-79 Basement, Shivalik Colony, Malviya Nagar, New Delhi 110017';
-const MAP_Q = encodeURIComponent(`Dreamz Production House, ${ADDRESS}`);
-const MAP_EMBED = `https://www.google.com/maps?q=${MAP_Q}&output=embed`;
-const MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${MAP_Q}`;
+
+/* The two offices. Each one shows on the page with its own map. */
+const MUMBAI_ADDRESS = '129, Bungalow Road, Aram Nagar Part 1, Versova, Andheri West, Mumbai 400061';
+const DELHI_ADDRESS = 'C-79 Basement, Shivalik Colony, Malviya Nagar, New Delhi 110017';
+
+const OFFICES = [
+  { label: 'Head office, Mumbai', address: MUMBAI_ADDRESS },
+  { label: 'Delhi office', address: DELHI_ADDRESS },
+]
+  .filter((o) => o.address.trim())
+  .map((o) => {
+    const q = encodeURIComponent(`Dreamz Production House, ${o.address}`);
+    return {
+      ...o,
+      embed: `https://www.google.com/maps?q=${q}&z=17&output=embed`,
+      link: `https://www.google.com/maps/search/?api=1&query=${q}`,
+    };
+  });
+
 const IG = 'https://www.instagram.com/bharat_designer_show/';
 const DREAMZ_IG = 'https://www.instagram.com/dreamzproductionhouse_/';
 
@@ -163,7 +178,7 @@ function ContactPage() {
     <>
       <Meta
         title="Contact | Bharat Designer Show"
-        description="Register for Bharat Designer Show Season 04 in Mumbai. Call or WhatsApp +91 72481 11136 or +91 72481 11146."
+        description="Register for Bharat Designer Show Season 04 in New Delhi. Call or WhatsApp +91 72481 11136 or +91 72481 11146."
       />
 
       <style>{`
@@ -218,7 +233,7 @@ function ContactPage() {
               <div>
                 <p className="mb-5 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.5em] text-[#f5d35e]">
                   <span className="h-2 w-2 rounded-full bg-[#f5d35e]" style={{ animation: reduced ? 'none' : 'bds-pulse 1.4s infinite' }} />
-                  Season 04 · Mumbai · April · Registrations open
+                  Season 04 · New Delhi · April · Registrations open
                 </p>
                 <h1 className="text-6xl font-bold uppercase leading-none tracking-tighter md:text-9xl">
                   <Chars text="Contact" start={80} />
@@ -228,7 +243,7 @@ function ContactPage() {
                 </h1>
               </div>
               <p className="bds-rv max-w-sm text-sm font-light leading-7 text-white/65 md:text-base" data-reveal="" style={{ transitionDelay: '400ms' }}>
-                Designers, models, brands and press: fill in the form and our team will get back to you for the Mumbai season.
+                Designers, models, brands and press: fill in the form and our team will get back to you for the New Delhi season.
               </p>
             </div>
           </div>
@@ -238,7 +253,7 @@ function ContactPage() {
           <div className="flex w-max gap-10 whitespace-nowrap" style={{ animation: reduced ? 'none' : 'bds-tick 32s linear infinite' }}>
             {[0, 1, 2, 3, 4, 5].map((k) => (
               <span key={k} className="text-lg font-bold uppercase md:text-xl">
-                {PHONES[0].display} ✦ {PHONES[1].display} ✦ Designer registrations open ✦ Season 04 · Mumbai ✦
+                {PHONES[0].display} ✦ {PHONES[1].display} ✦ Designer registrations open ✦ Season 04 · New Delhi ✦
               </span>
             ))}
           </div>
@@ -248,7 +263,7 @@ function ContactPage() {
         <section className="px-4 py-14 md:px-12 md:py-20">
           <div className="container mx-auto grid max-w-7xl gap-6 lg:grid-cols-[.85fr_1.15fr]">
             {/* left: photo panel with the contact details */}
-            <aside data-reveal="" className="bds-rv relative min-h-[520px] overflow-hidden rounded-[2rem] border border-[#d4af37]/40 lg:sticky lg:top-24 lg:h-[calc(100vh-8rem)]">
+            <aside data-reveal="" className="bds-rv relative min-h-[700px] overflow-hidden rounded-[2rem] border border-[#d4af37]/40 sm:min-h-[560px] lg:sticky lg:top-24 lg:h-[calc(100vh-8rem)]">
               {SLIDES.map((src, i) => (
                 <div key={src} className={`bds-slide absolute inset-0 overflow-hidden ${slide === i ? 'on' : ''}`} style={{ opacity: slide === i ? 1 : 0 }} aria-hidden="true">
                   <img src={src} alt="" className="h-full w-full object-cover object-top" />
@@ -284,7 +299,14 @@ function ContactPage() {
                     </li>
                   ))}
                 </ul>
-                <p className="mt-5 text-sm font-light leading-6 text-white/70">{ADDRESS}</p>
+                <div className="mt-5 space-y-3">
+                  {OFFICES.map((o) => (
+                    <p key={o.label} className="text-sm font-light leading-6 text-white/75">
+                      <span className="block font-semibold text-[#f5d35e]">{o.label}</span>
+                      {o.address}
+                    </p>
+                  ))}
+                </div>
                 <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#f5d35e]">
                   <a href={IG} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
                     @bharat_designer_show ↗
@@ -387,24 +409,28 @@ function ContactPage() {
 
         {/* ═════ MAP ═════ */}
         <section aria-label="Find us" className="px-4 pb-16 md:px-12 md:pb-24">
-          <div data-reveal="" className="bds-rv container relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-[#d4af37]/40">
-            <iframe
-              title="Dreamz Production House on Google Maps"
-              src={MAP_EMBED}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="h-[360px] w-full md:h-[440px]"
-              style={{ filter: 'grayscale(1) invert(.92) contrast(.9) sepia(.3)' }}
-            />
-            <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#d4af37]/40 bg-black/85 p-5 backdrop-blur md:right-auto md:max-w-lg">
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-[#f5d35e]">Dreamz Production House</p>
-                <p className="mt-1 text-sm font-light text-white/75">{ADDRESS}</p>
+          <div data-reveal="" className={`bds-rv container mx-auto grid max-w-7xl gap-6 ${OFFICES.length > 1 ? 'md:grid-cols-2' : ''}`}>
+            {OFFICES.map((o) => (
+              <div key={o.label} className="flex flex-col overflow-hidden rounded-[2rem] border border-[#d4af37]/40">
+                <iframe
+                  title={`${o.label} on Google Maps`}
+                  src={o.embed}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="h-[300px] w-full md:h-[380px]"
+                  style={{ filter: 'invert(.92) hue-rotate(180deg) saturate(1.4)' }} /* dark map that keeps the pin red */
+                />
+                <div className="flex flex-1 flex-wrap items-center justify-between gap-4 border-t border-[#d4af37]/40 p-5 md:p-7">
+                  <div className="min-w-0 flex-1 basis-56">
+                    <h2 className="text-xl font-bold text-[#f5d35e] md:text-2xl">{o.label}</h2>
+                    <p className="mt-1.5 text-sm font-light leading-6 text-white/75">{o.address}</p>
+                  </div>
+                  <a href={o.link} target="_blank" rel="noopener noreferrer" aria-label={`Directions to ${o.label}`} className="bds-gold-bg shrink-0 rounded-full px-5 py-2.5 text-xs font-semibold text-black">
+                    Directions ↗
+                  </a>
+                </div>
               </div>
-              <a href={MAP_LINK} target="_blank" rel="noopener noreferrer" className="bds-gold-bg rounded-full px-5 py-2.5 text-xs font-semibold text-black">
-                Directions ↗
-              </a>
-            </div>
+            ))}
           </div>
         </section>
       </main>

@@ -1,138 +1,159 @@
-import React from "react";
-import Meta from "../components/Meta.jsx";
+import React from 'react';
+import Meta from '../components/Meta.jsx';
 
-const directors = [
-  {
-    name: "Sharad Chaudhary",
-    role: "Founder",
-    image: "/images/directors/sharad.jpg",
-    description:
-      "Leading the vision of Bharat Designer Show and creating a platform for Indian fashion.",
-  },
-  {
-    name: "Anubha Vashisht Chaudhary",
-    role: "Creative Director",
-    image: "/images/directors/anubha.jpg",
-    description:
-      "Shaping the creative direction and bringing each show’s ideas to life.",
-  },
-  {
-    name: "Ajay Chaudhary",
-    role: "Director",
-    image: "/images/directors/ajay.jpg",
-    description:
-      "Helping bring the people, planning, and production of the show together.",
-  },
+/* the line-up around the title, left to right: tall photos of one model each, from public/hero.
+   `h` is how high each one stands; the low ones in the middle leave room for the title */
+const LINEUP = [
+  { src: '/hero/saa5.JPG', h: 84 },
+  { src: '/hero/s32.JPG', h: 67 },
+  { src: '/hero/sa2.JPG', h: 49 },
+  { src: '/hero/s35.JPG', h: 43 },
+  { src: '/hero/230A1374.jpg', h: 49 },
+  { src: '/hero/saa4.JPG', h: 67 },
+  { src: '/hero/s44.JPG', h: 84 },
 ];
 
-export default function ShowDirectorsPage() {
+/* ═══════════════════════════════ PEOPLE ═══════════════════════════════
+   Photos are in public/showdirecrors. `focus` is the point of the photo to keep in view, `zoom` brings a
+   photo taken from far away closer, so all the faces look about the same size. `instagram` is optional: leave it '' to hide the link. */
+const photo = (file) => encodeURI(`/showdirecrors/${file}`);
+
+/* the first two files carry each other's names in the folder, so they are matched to the right person here */
+const directors = [
+  { name: 'Vahbiz Mehta', role: 'Show Director', image: photo('Syed Khizar Hussain.jpeg'), focus: '50% 0%', instagram: '' },
+  { name: 'Syed Khizar Hussain', role: 'Show Director', image: photo('Vahbiz mehta.jpeg'), instagram: 'https://www.instagram.com/khizarhussainfashionchoreo/' },
+  { name: 'Shamkhan', role: 'Show Director', image: photo('shamkhan.jpeg'), focus: '42% 30%', zoom: 1.45, instagram: '' },
+];
+
+const backstage = [
+  { name: 'Masoom', role: 'Backstage Manager', image: photo('masoom.jpeg'), instagram: '' },
+  { name: 'Vinu Mishra', role: 'Backstage Manager', image: photo('vinu.jpeg'), instagram: '' },
+];
+
+/* elements with data-reveal fade in once, the first time they are seen */
+function useReveal() {
+  React.useEffect(() => {
+    const els = document.querySelectorAll('[data-reveal]');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach((e) => e.setAttribute('data-in', ''));
+      return undefined;
+    }
+    const io = new IntersectionObserver(
+      (list) =>
+        list.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.setAttribute('data-in', '');
+            io.unobserve(e.target);
+          }
+        }),
+      { threshold: 0.1 }
+    );
+    els.forEach((e) => io.observe(e));
+    return () => io.disconnect();
+  }, []);
+}
+
+function Photo({ person, className = '' }) {
+  const focus = person.focus || '50% 20%';
+  return (
+    <div className={`overflow-hidden bg-zinc-900 ${className}`}>
+      <div className="h-full w-full transition-transform duration-1000 ease-out group-hover:scale-[1.04] motion-reduce:transition-none">
+        <img
+          src={person.image}
+          alt={`${person.name}, ${person.role.toLowerCase()}`}
+          loading="lazy"
+          className="h-full w-full object-cover"
+          style={{ objectPosition: focus, transformOrigin: focus, transform: person.zoom ? `scale(${person.zoom})` : undefined }}
+        />
+      </div>
+    </div>
+  );
+}
+
+function ShowDirectorsPage() {
+  useReveal();
+
   return (
     <>
       <Meta
         title="Show Directors | Bharat Designer Show"
-        description="Meet the team behind Bharat Designer Show."
+        description="The show directors of Bharat Designer Show: Vahbiz Mehta, Syed Khizar Hussain and Shamkhan, with backstage managers Masoom and Vinu Mishra."
       />
 
-      <main className="min-h-screen bg-black text-white">
-        {/* Banner */}
-        <section className="relative flex min-h-[65vh] items-end overflow-hidden px-6 pb-12 pt-28 md:min-h-[75vh] md:px-12 md:pb-16">
-          <img
-            src="/images/directors/directors-banner.jpg"
-            alt="Bharat Designer Show directors"
-            className="absolute inset-0 h-full w-full object-cover opacity-50"
-          />
+      <style>{`
+        .sd-rv { opacity: 0; translate: 0 20px; transition: opacity .8s ease, translate .8s cubic-bezier(.16,1,.3,1); }
+        .sd-rv[data-in] { opacity: 1; translate: 0 0; }
 
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent" />
+        /* hero line-up: photos rise one after another, from the middle outwards */
+        @keyframes sd-stand { from { transform: translateY(104%); } to { transform: none; } }
+        @keyframes sd-look { from { object-position: 50% 0%; } to { object-position: 50% 22%; } }
+        .sd-stand { height: calc(var(--h) * 1%); animation: sd-stand 1.3s cubic-bezier(.16,1,.3,1) var(--d) both; }
+        .sd-stand img { animation: sd-look 9s ease-in-out infinite alternate; transition: transform .8s cubic-bezier(.16,1,.3,1); }
+        .sd-stand:hover img { transform: scale(1.05); }
+        @media (max-width: 767px) { .sd-stand { height: calc((var(--h) - 43) * 1.1% + 54%); } }
 
-          <div className="relative z-10 mx-auto w-full max-w-7xl">
-            <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.45em] text-[#D4AF37]">
-              Bharat Designer Show / The Team
-            </p>
+        @media (prefers-reduced-motion: reduce) {
+          .sd-rv { opacity: 1; translate: none; transition: none; }
+          .sd-stand, .sd-stand img { animation: none; transition: none; }
+        }
+      `}</style>
 
-            <h1 className="text-5xl font-bold uppercase leading-none tracking-tight sm:text-7xl md:text-8xl">
+      <main className="bg-black text-white">
+        {/* ═════ HERO ═════ */}
+        <section className="relative overflow-hidden md:h-[max(640px,min(100svh,62vw))]">
+          <div className="relative z-10 mx-auto px-6 pt-32 text-center md:w-[41vw] md:px-0 md:pt-[clamp(104px,14svh,150px)]">
+            <h1 className="text-[15vw] font-bold leading-[.98] tracking-tight md:text-[min(7.6vw,13svh)]">
               Show
               <br />
-              <span
-                className="font-light italic text-transparent"
-                style={{ WebkitTextStroke: "1px white" }}
-              >
-                Directors
-              </span>
+              <span className="text-[#e8be48]">Directors</span>
             </h1>
-
-            <p className="mt-5 max-w-md text-sm leading-6 text-white/65">
-              Meet the creative minds and leaders behind Bharat Designer Show.
-            </p>
+            <p className="mx-auto mt-4 max-w-sm text-base font-light leading-7 text-white/80">The people behind every walk.</p>
           </div>
-        </section>
-
-        {/* Directors */}
-        <section className="px-6 py-14 md:px-12 md:py-20">
-          <div className="mx-auto max-w-7xl">
-            <div className="mb-8 flex items-end justify-between border-b border-white/15 pb-5">
-              <div>
-                <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.4em] text-[#D4AF37]">
-                  The people behind the show
-                </p>
-                <h2 className="text-3xl font-bold uppercase tracking-tight sm:text-5xl">
-                  Our team
-                </h2>
+          <div className="mt-10 flex h-[58svh] items-end gap-2 px-2 md:absolute md:inset-0 md:mt-0 md:h-full md:gap-3 md:px-3" aria-hidden="true">
+            {LINEUP.map((p, i) => (
+              <div
+                key={p.src}
+                className={`sd-stand flex-1 overflow-hidden bg-zinc-900 ${i === 0 || i === 6 ? 'hidden md:block' : ''}`}
+                style={{ '--h': p.h, '--d': `${150 + Math.abs(i - 3) * 130}ms` }}
+              >
+                <img src={encodeURI(p.src)} alt="" className="h-full w-full object-cover" />
               </div>
-
-              <span className="text-xs text-[#D4AF37]">
-                {String(directors.length).padStart(2, "0")} Members
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {directors.map((director, index) => (
-                <article key={director.name} className="group">
-                  <div className="relative aspect-[4/5] overflow-hidden bg-zinc-900">
-                    <img
-                      src={director.image}
-                      alt={director.name}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                    />
-
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-
-                    <span className="absolute left-4 top-4 bg-black/60 px-3 py-1 text-[10px] text-[#D4AF37]">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-
-                    <div className="absolute bottom-0 p-5 sm:p-6">
-                      <p className="mb-2 text-[10px] uppercase tracking-[0.25em] text-[#D4AF37]">
-                        {director.role}
-                      </p>
-                      <h3 className="text-2xl font-bold uppercase leading-tight sm:text-3xl">
-                        {director.name}
-                      </h3>
-                    </div>
-                  </div>
-
-                  <p className="border-b border-white/15 py-4 text-sm leading-6 text-white/55">
-                    {director.description}
-                  </p>
-                </article>
-              ))}
-            </div>
+            ))}
           </div>
         </section>
 
-        {/* Contact link */}
-        <section className="border-t border-white/10 px-6 py-12 text-center md:px-12">
-          <p className="text-sm text-white/55">
-            Interested in working with our team?
-          </p>
-          <a
-            href="/contact"
-            className="mt-4 inline-block text-xs font-semibold uppercase tracking-[0.25em] text-[#D4AF37] hover:text-white"
-          >
-            Contact us <span aria-hidden="true">↗</span>
-          </a>
+        {/* ═════ DIRECTORS ═════ */}
+        <section aria-labelledby="directors" className="bg-black px-4 pb-16 pt-16 md:px-12 md:pb-20 md:pt-24">
+          <div className="mx-auto max-w-7xl">
+            <h2 id="directors" className="text-center text-4xl font-bold leading-[1.05] tracking-tight text-white md:text-6xl">
+              Meet the <span className="text-[#e8be48]">Directors</span>
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-center text-base font-light leading-7 text-white/75 md:text-lg">They set the walk, the music and the light.</p>
+            <ul className="mt-10 grid gap-x-5 gap-y-14 sm:grid-cols-3 md:mt-14 lg:gap-x-8">
+              {directors.map((p, i) => (
+                <li key={p.name} data-reveal="" className="sd-rv group" style={{ transitionDelay: `${i * 120}ms` }}>
+                  <Photo person={p} className="aspect-[3/4]" />
+                  {/* a gold line grows under the photo on hover */}
+                  <span className="mt-6 block h-0.5 w-10 bg-[#e8be48] transition-[width] duration-700 ease-out group-hover:w-full motion-reduce:transition-none" aria-hidden="true" />
+                  <h3 className="mt-5 text-2xl font-bold leading-tight tracking-tight lg:text-[2rem]">{p.name}</h3>
+                  <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <p className="text-base text-white/70">{p.role}</p>
+                    {p.instagram ? (
+                      <a href={p.instagram} target="_blank" rel="noopener noreferrer" className="text-sm text-[#e8be48] underline-offset-4 hover:underline">
+                        Instagram ↗
+                      </a>
+                    ) : null}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
+
+    
       </main>
     </>
   );
 }
+
+export default ShowDirectorsPage;

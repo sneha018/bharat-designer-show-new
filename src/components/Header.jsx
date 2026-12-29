@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import logo from '../assets/images/bharat-logo.png';
 
-const FEATURE_IMG = '/hero/IMG_6336.JPG';
+const FEATURE_IMG = '/hero/r2.jpeg';
 const FACEBOOK = ''; // add the real Facebook page link to show the icon
 
 const menuLinks = [
@@ -14,7 +14,7 @@ const menuLinks = [
       { name: 'Season 1', href: '/season1' },
       { name: 'Season 2', href: '/season2' },
       { name: 'Season 3', href: '/season3' },
-      { name: 'Season 4', href: '/registration', note: 'Mumbai · Soon' },
+      { name: 'Season 4', href: '/registration', note: 'New Delhi · Soon' },
     ],
   },
   {
@@ -166,7 +166,15 @@ function Header() {
         .hsx-menu.is-open .hsx-in { opacity: 1; transform: none; }
 
         /* rows: a gold line sweeps the border, the name slides, an arrow shows */
-        .hsx-row { position: relative; }
+        /* the ten rows share the screen height, so Contact always shows; they tighten a little while a list is open */
+        .hsx-list { --row: clamp(42px, calc((100svh - 190px) / 10), 64px); }
+        .hsx-list.has-open { --row: clamp(42px, calc((100svh - 290px) / 10), 64px); }
+        .hsx-row { position: relative; height: var(--row); transition: height .5s cubic-bezier(.16,1,.3,1); }
+        .hsx-list .hsx-name { font-size: clamp(1.4rem, calc(var(--row) * .5), 1.9rem); }
+        @media (min-width: 1024px) {
+          .hsx-list { --row: clamp(42px, calc((100svh - 142px) / 10), 68px); }
+          .hsx-list.has-open { --row: clamp(42px, calc((100svh - 268px) / 10), 68px); }
+        }
         .hsx-row::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: linear-gradient(90deg, #f5d35e, rgba(245,211,94,0)); transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.16,1,.3,1); }
         .hsx-row:hover::after, .hsx-row:focus-visible::after, .hsx-row[aria-expanded='true']::after { transform: scaleX(1); }
         .hsx-name { transition: transform .5s cubic-bezier(.16,1,.3,1), letter-spacing .5s cubic-bezier(.16,1,.3,1), color .3s; }
@@ -199,7 +207,7 @@ function Header() {
         @keyframes hsx-pulse { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
 
         @media (prefers-reduced-motion: reduce) {
-          .hsx-menu, .hsx-in, .hsx-row::after, .hsx-name, .hsx-go, .hsx-acc, .hsx-sub, .hsx-plus, .hsx-line { transition: none !important; }
+          .hsx-menu, .hsx-in, .hsx-row, .hsx-row::after, .hsx-name, .hsx-go, .hsx-acc, .hsx-sub, .hsx-plus, .hsx-line { transition: none !important; }
           .hsx-photo, .hsx-seal svg { animation: none !important; }
         }
       `}</style>
@@ -243,27 +251,27 @@ function Header() {
         aria-modal="true"
         aria-label="Site menu"
         aria-hidden={!open}
-        className={`hsx-menu bds-hd-b fixed inset-0 z-[55] bg-[#050403] text-white ${open ? 'is-open visible' : 'invisible'}`}
+        className={`hsx-menu bds-hd-b fixed inset-0 z-[55] bg-black text-white ${open ? 'is-open visible' : 'invisible'}`}
       >
         {/* soft gold glow */}
-        <span className="pointer-events-none absolute -left-40 top-1/4 h-[32rem] w-[32rem] rounded-full bg-[#c99824]/[0.09] blur-[120px]" aria-hidden="true" />
+        <span className="pointer-events-none absolute -left-40 top-1/2 h-[32rem] w-[32rem] rounded-full bg-[#c99824]/[0.09] blur-[120px]" aria-hidden="true" />
         <span className="pointer-events-none absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-[#c99824]/[0.07] blur-[100px]" aria-hidden="true" />
 
         <div className="relative mx-auto grid h-full max-w-7xl gap-10 px-5 pb-6 pt-[88px] md:px-10 md:pt-28 lg:grid-cols-[1.1fr_.9fr] lg:gap-16">
           {/* Links */}
           <div className="flex min-h-0 flex-col">
             <div className="min-h-0 flex-1 overflow-y-auto pr-2" style={{ scrollbarWidth: 'none' }}>
-              <ul className="hsx-list">
+              <ul className={`hsx-list ${openKey ? 'has-open' : ''}`}>
                 {menuLinks.map((link, i) => {
                   const active = !link.isDropdown && link.href === path;
                   const childActive = link.isDropdown && link.subLinks.some((s) => s.href === path && !s.note);
                   const expanded = openKey === link.name;
-                  const row = 'hsx-row group flex w-full items-center gap-4 border-b border-white/10 py-3 text-left outline-none md:py-3.5';
+                  const row = 'hsx-row group flex w-full items-center gap-4 border-b border-white/10 text-left outline-none';
                   const label = (
                     <>
                       <span className="hsx-num bds-gold-text w-6 shrink-0 text-[11px] font-medium tracking-widest">{String(i + 1).padStart(2, '0')}</span>
                       <span
-                        className={`hsx-name bds-hd-d text-[1.65rem] font-medium uppercase leading-none tracking-[0.08em] sm:text-3xl ${
+                        className={`hsx-name bds-hd-d font-medium uppercase leading-none tracking-[0.08em] ${
                           active || expanded || childActive ? 'bds-gold-text italic' : 'text-white/90'
                         }`}
                       >
@@ -340,17 +348,17 @@ function Header() {
           <aside className="hsx-in hidden min-h-0 flex-col justify-between lg:flex" style={{ transitionDelay: open ? '450ms' : '0ms' }}>
             <div className="relative h-[62%]">
               <div className="bds-gold-border relative h-full overflow-hidden rounded-t-full border-x border-t">
-                <img src={FEATURE_IMG} alt="Bharat Designer Show runway" className="hsx-photo h-full w-full object-cover object-top" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#050403] via-transparent to-transparent" />
+                <img src={FEATURE_IMG} alt="Bharat Designer Show runway" className="hsx-photo h-full w-full object-cover object-[52%_40%]" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent via-25% to-transparent" />
               </div>
               {/* spinning seal */}
-              <a href="/registration" onClick={close} tabIndex={tab} aria-label="Season 04 in Mumbai, register" className="hsx-seal group absolute -bottom-10 -left-8 flex h-28 w-28 items-center justify-center rounded-full bg-[#050403]">
+              <a href="/registration" onClick={close} tabIndex={tab} aria-label="Season 04 in New Delhi, register" className="hsx-seal group absolute -bottom-10 -left-8 flex h-28 w-28 items-center justify-center rounded-full bg-black">
                 <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" aria-hidden="true">
                   <defs>
                     <path id="hsx-circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
                   </defs>
-                  <text fontSize="9" fontWeight="600" letterSpacing="2.6" fill="#f5d35e">
-                    <textPath href="#hsx-circle">SEASON 04 · MUMBAI · APRIL ·</textPath>
+                  <text fontSize="9" fontWeight="600" textLength="236" lengthAdjust="spacing" fill="#f5d35e">
+                    <textPath href="#hsx-circle">SEASON 04 · NEW DELHI · APRIL ·</textPath>
                   </text>
                 </svg>
                 <span className="bds-gold-bg flex h-11 w-11 items-center justify-center rounded-full text-black transition-transform duration-500 group-hover:rotate-45" aria-hidden="true">

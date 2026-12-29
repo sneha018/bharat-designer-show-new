@@ -7,17 +7,6 @@ import season2Img from '../assets/images/season2/IMG_5236.JPG';
 import season3AboutImg from '../assets/images/bds-aboutus.webp';
 import aboutRunwayImg from '../assets/images/hero/230A1927.jpg';
 
-import moment1 from '../assets/images/Image-329.jpg';
-import moment2 from '../assets/images/Image-752.jpg';
-import moment3 from '../assets/images/img000.jpg';
-import moment4 from '../assets/images/Image-182.jpg';
-import moment5 from '../assets/images/Image-183.jpg';
-import moment6 from '../assets/images/Image-330.jpg';
-import moment7 from '../assets/images/Image-331.jpg';
-import moment8 from '../assets/images/Image-332.jpg';
-import moment9 from '../assets/images/Image-178.jpg';
-import moment10 from '../assets/images/Image-189.jpg';
-
 /* ═══════════════════════════════ LINKS ═══════════════════════════════
    Change these in one place. Empty strings are hidden automatically. */
 const REGISTER_URL = '/contact'; // designer registration page (change to your registration route if different)
@@ -90,9 +79,9 @@ const seasons = [
   },
   {
     no: '04',
-    city: 'Mumbai',
+    city: 'New Delhi',
     when: 'April · Coming soon',
-    line: 'The show moves to Mumbai. Designer registrations are open now.',
+    line: 'The show returns to New Delhi. Designer registrations are open now.',
     image: null,
     upcoming: true,
   },
@@ -136,20 +125,48 @@ const heroImages = [
 const colA = heroImages.filter((_, idx) => idx % 2 === 0);
 const colB = heroImages.filter((_, idx) => idx % 2 !== 0);
 const heroCols = [0, 1, 2].map((c) => heroImages.filter((_, i) => i % 3 === c));
-/* the 10 frames that play in the gallery film (all photos stay on the contact sheet) */
-const filmFrames = pickedRampPhotos.slice(0, 10);
+/* the frames that play in the gallery film: public/film/film1.JPG to film10.JPG */
+const filmFrames = Array.from({ length: 10 }, (_, i) => `/film/film${i + 1}.JPG`);
+/* the photos on the contact sheet, all from public/hero */
+const contactPhotos = [
+  '/hero/s50.JPG',
+  '/hero/s43.JPG',
+  '/hero/8C7A8080.JPG',
+  '/hero/r1.JPG',
+  '/hero/s41.JPG',
+  '/hero/saa5.JPG',
+  '/hero/_Y7A7857.JPG',
+  '/hero/s39.JPG',
+  '/hero/s44.JPG',
+  '/hero/230A1992.JPG',
+  '/hero/s3a.JPG',
+  '/hero/sa2.JPG',
+  '/hero/s45.JPG',
+  '/hero/_Y7A7582 - Copy.jpg',
+  '/hero/season31.JPG',
+  '/hero/saa4.JPG',
+  '/hero/s37.JPG',
+  '/hero/230A1374.jpg',
+  '/hero/sa3.JPG',
+  '/hero/s310.JPG',
+  '/hero/saa8.JPG',
+].map((path) => encodeURI(path));
 
+/* Instagram reels. The cover comes from Instagram, so a new reel only needs its id (instagram.com/reel/ID/).
+   external: Instagram does not let this reel play on other websites, so a tap opens it on Instagram. */
 const moments = [
-  { id: 'DUguoa8kyyv', img: moment1 },
-  { id: 'DTZ98X-ETFy', img: moment2 },
-  { id: 'DSwwBTekbKe', img: moment3 },
-  { id: 'DRw_aFIjJlp', img: moment4 },
-  { id: 'DSP7N4eCRBS', img: moment5 },
-  { id: 'DP8qS-BEWbT', img: moment6 },
-  { id: 'DP8K3ExEbFZ', img: moment7 },
-  { id: 'DP8LsMgkYOQ', img: moment8 },
-  { id: 'DPLp64_EbJh', img: moment9 },
-  { id: 'DPywk1KD0wr', img: moment10 },
+  { id: 'Dfjjc_BR_Ka' },
+  { id: 'DeWClQqxUzZ' },
+  { id: 'Ded2hLDxdcl' },
+  { id: 'DeTiNdzRX1H', external: true },
+  { id: 'DeeymkCSuSg', external: true },
+  { id: 'DePKcYkS51I', external: true },
+  { id: 'DehNc0wSOLi', external: true },
+  { id: 'DeTx-r1xW00' },
+  { id: 'Dev1i0fhu_a' },
+  { id: 'DebFyhTxCUf' },
+  { id: 'DeO2uhKSr-R' },
+  { id: 'DeQzKd6xbAv' },
 ];
 
 /* Testimonials: celebrity guests from the client's WhatsApp list.
@@ -167,10 +184,16 @@ const testimonials = [
 ];
 
 const partners = [
-  { name: 'Dubai Beauty School', role: 'Official makeup partner', logo: null },
   { name: 'Dreamz Production House', role: 'Organiser', logo: dreamzLogo },
 ];
-const press = ['Outlook India', 'The Hans India', 'Deccan Chronicle', 'Asianet Newsable', 'Fashion Value Chain'];
+/* each name opens that outlet's article about the show */
+const press = [
+  { name: 'Outlook India', url: 'https://www.outlookindia.com/xhub/featured-insights/bharat-designer-show-makes-a-statement-with-a-stunning-display-of-style-and-innovation' },
+  { name: 'The Hans India', url: 'https://www.thehansindia.com/featured/women/bharat-designer-show-brings-a-new-wave-of-creativity-to-indias-fashion-landscape-1139384' },
+  { name: 'Deccan Chronicle', url: 'https://www.deccanchronicle.com/lifestyle/fashion-beauty/designers-shine-at-bharat-designer-show-a-celebration-of-indian-fashion-1857163' },
+  { name: 'Asianet Newsable', url: 'https://newsable.asianetnews.com/lifestyle/designers-dazzle-at-the-bharat-designer-show-with-a-beautiful-display-of-style-articleshow-90d7nxv' },
+  { name: 'Fashion Value Chain', url: 'https://fashionvaluechain.com/bharat-designer-show-season-2-wows-with-style-and-innovation/' },
+];
 
 const dreamzServices = [
   'Fashion shows',
@@ -190,7 +213,7 @@ const faqs = [
   },
   {
     q: 'When and where is Season 4?',
-    a: 'Season 4 comes to Mumbai in April. Exact dates will be announced on our Instagram, @bharat_designer_show.',
+    a: 'Season 4 comes to New Delhi in April. Exact dates will be announced on our Instagram, @bharat_designer_show.',
   },
   {
     q: 'I am a designer. How do I show my collection?',
@@ -593,17 +616,18 @@ function useRunwayTrail(areaRef, photos, reduced) {
   }, [areaRef, photos, reduced]);
 }
 
-/* Circular text (SVG textPath) */
-function RingText({ text, size = 220, className = '' }) {
+/* Circular text (SVG textPath). `fit` spreads the letters so they close the circle */
+function RingText({ text, size = 220, className = '', fit = false }) {
   const id = React.useId().replace(/:/g, '');
   const r = size / 2 - 14;
+  const around = fit ? { textLength: (2 * Math.PI * r).toFixed(1), lengthAdjust: 'spacing' } : {};
   return (
     <svg viewBox={`0 0 ${size} ${size}`} className={className} aria-hidden="true">
       <defs>
         <path id={id} d={`M ${size / 2},${size / 2} m -${r},0 a ${r},${r} 0 1,1 ${r * 2},0 a ${r},${r} 0 1,1 -${r * 2},0`} />
       </defs>
-      <text fill="currentColor" style={{ fontSize: 11, letterSpacing: '0.32em', textTransform: 'uppercase', fontWeight: 600 }}>
-        <textPath href={`#${id}`}>{text}</textPath>
+      <text fill="currentColor" {...around} style={{ fontSize: 11, letterSpacing: '0.32em', textTransform: 'uppercase', fontWeight: 600 }}>
+        <textPath href={`#${id}`} {...around}>{text}</textPath>
       </text>
     </svg>
   );
@@ -686,6 +710,7 @@ function HomePage() {
   const [playing, setPlaying] = React.useState(null);
   const total = moments.length;
   const hold = React.useRef(false);
+  const loadedReels = React.useRef(new Set()); // reels load when they first come near the centre, then stay loaded
   const touchX = React.useRef(0);
   const go = (d) => {
     setPlaying(null);
@@ -718,10 +743,15 @@ function HomePage() {
 
   /* Gallery lightbox */
   const [lb, setLb] = React.useState(-1);
+  const [lbPhotos, setLbPhotos] = React.useState(pickedRampPhotos); // the set being viewed: film frames or contact sheet
+  const openPhoto = (photos, i) => {
+    setLbPhotos(photos);
+    setLb(i);
+  };
   const lbTouch = React.useRef(0);
   const lbClose = React.useRef(null);
   const lbReturn = React.useRef(null);
-  const photoCount = pickedRampPhotos.length;
+  const photoCount = lbPhotos.length;
   const lbGo = React.useCallback((d) => setLb((v) => (v < 0 ? v : (v + d + photoCount) % photoCount)), [photoCount]);
   React.useEffect(() => {
     if (lb < 0) return undefined;
@@ -764,8 +794,8 @@ function HomePage() {
   return (
     <>
       <Meta
-        title="Bharat Designer Show | Season 4 coming to Mumbai"
-        description="Bharat Designer Show by Dreamz Production House. Three seasons in Noida Film City and New Delhi. Season 4 comes to Mumbai in April. Designer registrations open."
+        title="Bharat Designer Show | Season 4 coming to New Delhi"
+        description="Bharat Designer Show by Dreamz Production House. Three seasons in Noida Film City and New Delhi. Season 4 comes to New Delhi in April. Designer registrations open."
       />
 
       <style>{`
@@ -899,11 +929,11 @@ function HomePage() {
       <a
         ref={refs.sticker}
         href={REGISTER_URL}
-        aria-label="Season 04 Mumbai, April: designer registration"
+        aria-label="Season 04 New Delhi, April: designer registration"
         className="bds-sticker group fixed bottom-6 right-6 z-40 hidden h-28 w-28 items-center justify-center md:flex"
       >
         <span ref={refs.ring} className="absolute inset-0 block">
-          <RingText text="Season 04 ✦ Mumbai ✦ April ✦ Register ✦ " size={112} className="bds-ring h-full w-full text-[#f5d35e]" />
+          <RingText text="Season 04 ✦ New Delhi ✦ " size={112} className="bds-ring h-full w-full text-[#f5d35e]" />
         </span>
         <span className="bds-gold-bg flex h-14 w-14 items-center justify-center rounded-full text-xl text-black shadow-[0_10px_40px_-8px_rgba(245,211,94,.8)] transition-transform duration-500 group-hover:rotate-45 group-hover:scale-110">
           ↗
@@ -960,7 +990,7 @@ function HomePage() {
               {[
                 ['03', 'Seasons'],
                 [String(testimonials.length).padStart(2, '0'), 'Star guests'],
-                ['04', 'Next: Mumbai'],
+                ['04', 'Next: New Delhi'],
               ].map(([num, label]) => (
                 <div key={label} className="px-3 first:pl-0">
                   <dt className="text-xs font-light uppercase tracking-wider text-white/55">{label}</dt>
@@ -1006,7 +1036,7 @@ function HomePage() {
                 <span className="h-2 w-2 rounded-full bg-[#f5d35e]" style={{ animation: reduced ? 'none' : 'bds-pulse 1.6s infinite' }} />
                 Registrations open
               </span>
-              <span className="bds-d mt-2 block text-2xl uppercase">Season 04 · Mumbai</span>
+              <span className="bds-d mt-2 block text-2xl uppercase leading-tight">Season 04<br />New Delhi</span>
               <span className="mt-1 flex items-center justify-between text-xs font-light text-white/70">
                 April · Designer registration
                 <span className="text-[#f5d35e]">→</span>
@@ -1028,7 +1058,7 @@ function HomePage() {
           <div className="bds-track flex w-max gap-10 whitespace-nowrap" style={{ animation: 'bds-tick 30s linear infinite' }}>
             {[0, 1, 2, 3, 4, 5].map((k) => (
               <span key={k} className="bds-d text-lg uppercase md:text-xl">
-                Noida Film City · Jan 2025 ✦ Noida Film City · Oct 2025 ✦ New Delhi · Oct 2026 ✦ Mumbai · April ✦ Dreamz Production House ✦
+                Noida Film City · Jan 2025 ✦ Noida Film City · Oct 2025 ✦ New Delhi · Oct 2026 ✦ Upcoming Show: New Delhi · April ✦ Dreamz Production House ✦
               </span>
             ))}
           </div>
@@ -1126,7 +1156,7 @@ function HomePage() {
                   <Split text="One story." start={2} />
                 </h2>
               </div>
-              <p className="hidden max-w-xs text-sm font-light leading-7 text-white/60 md:block md:text-base">Hover a season to see it. Next stop: Mumbai.</p>
+              <p className="hidden max-w-xs text-sm font-light leading-7 text-white/60 md:block md:text-base">Hover a season to see it. Next stop: New Delhi.</p>
             </div>
 
             <div
@@ -1158,7 +1188,7 @@ function HomePage() {
                         className="absolute inset-0 flex flex-col items-center justify-center bg-[radial-gradient(circle_at_50%_40%,rgba(245,211,94,.35),#0b0a08_70%)] transition-opacity duration-300"
                         style={{ opacity: hover === i ? 1 : 0 }}
                       >
-                        <span className="bds-d bds-gold-text text-2xl uppercase md:text-4xl">Mumbai</span>
+                        <span className="bds-d bds-gold-text text-2xl uppercase md:text-4xl">New Delhi</span>
                         <span className="mt-2 text-xs uppercase tracking-[0.3em] text-white/70">Coming soon</span>
                       </div>
                     )
@@ -1281,42 +1311,60 @@ function HomePage() {
                 if (d < -total / 2) d += total;
                 const ad = Math.abs(d);
                 const centre = d === 0;
+                const x = Math.sign(d) * [0, 97, 186][Math.min(ad, 2)]; // side cards stand clear of the centre one
+                const isPlaying = centre && playing === m.id;
+                if (ad <= 2) loadedReels.current.add(m.id);
                 return (
                   <div
                     key={m.id}
                     aria-hidden={!centre}
                     style={{
-                      transform: `translateX(calc(-50% + ${d * 58}%)) scale(${1 - ad * 0.16}) rotateY(${-d * 16}deg)`,
+                      transform: `translateX(calc(-50% + ${x}%)) scale(${1 - ad * 0.13}) rotateY(${-d * 8}deg)`,
                       zIndex: 10 - ad,
-                      opacity: ad <= 2 ? 1 - ad * 0.22 : 0,
+                      opacity: ad <= 2 ? 1 : 0,
                       pointerEvents: ad <= 2 ? 'auto' : 'none',
                     }}
                     className={`absolute left-1/2 top-0 aspect-[9/16] w-[56vw] overflow-hidden rounded-3xl border-2 bg-neutral-900 transition-all duration-700 ease-out sm:w-[250px] md:w-[270px] ${
-                      centre ? 'border-[#e8be48] shadow-[0_0_60px_rgba(217,167,56,.32)]' : 'border-white/10'
+                      centre ? 'border-[#e8be48] shadow-[0_0_60px_rgba(217,167,56,.32)]' : 'border-white/25'
                     }`}
                   >
-                    {centre && playing === m.id ? (
+                    {/* the Instagram player is cropped so only the 9:16 video fills the card */}
+                    {loadedReels.current.has(m.id) && (
                       <iframe
                         src={`https://www.instagram.com/reel/${m.id}/embed/`}
                         title={`Bharat Designer Show reel ${i + 1}`}
+                        loading="lazy"
+                        scrolling="no"
                         allow="autoplay; encrypted-media; fullscreen"
                         allowFullScreen
-                        className="absolute inset-0 h-full w-full bg-black"
+                        tabIndex={isPlaying ? undefined : -1}
+                        className="absolute left-1/2 max-w-none -translate-x-1/2 border-0 bg-black"
+                        style={{
+                          top: -54,
+                          width: '144%',
+                          height: 'calc(100% + 254px)',
+                          pointerEvents: isPlaying ? 'auto' : 'none',
+                          filter: m.external ? 'brightness(1.9)' : undefined, // Instagram darkens these covers
+                        }}
                       />
-                    ) : (
+                    )}
+                    {!isPlaying && (
                       <button
                         type="button"
-                        onClick={() => (centre ? setPlaying(m.id) : setActive(i))}
+                        onClick={() => {
+                          if (!centre) setActive(i);
+                          else if (m.external) window.open(`https://www.instagram.com/reel/${m.id}/`, '_blank', 'noopener,noreferrer');
+                          else setPlaying(m.id);
+                        }}
                         tabIndex={centre ? undefined : -1}
-                        aria-label={centre ? `Play reel ${i + 1}` : `Show reel ${i + 1}`}
+                        aria-label={centre ? `${m.external ? 'Watch' : 'Play'} reel ${i + 1}${m.external ? ' on Instagram' : ''}` : `Show reel ${i + 1}`}
                         className="group absolute inset-0 block h-full w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#f5d35e]"
                       >
-                        <img src={m.img} alt="" loading="lazy" className="h-full w-full object-cover" />
-                        <span className={`absolute inset-0 ${centre ? 'bg-gradient-to-t from-black/70 via-transparent to-black/30' : 'bg-black/55'}`} />
-                        {centre && (
+                        {/* external reels already show Instagram's own play mark and "Watch on Instagram" */}
+                        {centre && !m.external && (
                           <>
-                            <span className="absolute left-3 top-3 rounded-full bg-black/60 px-3 py-1.5 text-xs font-normal text-[#f5d35e] backdrop-blur-sm">Reel</span>
-                            <span className="bds-gold-bg absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full transition group-hover:scale-110">
+                            <span className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/60 to-transparent" />
+                            <span className="bds-gold-bg absolute left-1/2 top-1/2 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full transition group-hover:scale-110">
                               <span className="ml-1 h-0 w-0 border-y-[10px] border-l-[16px] border-y-transparent border-l-black" />
                             </span>
                             <span className="absolute bottom-4 left-4 text-sm font-normal">Tap to play</span>
@@ -1447,7 +1495,7 @@ function HomePage() {
                 <button
                   key={src}
                   type="button"
-                  onClick={() => setLb(i)}
+                  onClick={() => openPhoto(filmFrames, i)}
                   aria-label={`Open frame ${i + 1} full screen`}
                   ref={(el) => (filmRefs.current[i] = el)}
                   className={reduced ? 'relative aspect-[3/4] overflow-hidden rounded-lg' : 'bds-frame absolute inset-0 block h-full w-full cursor-zoom-in overflow-hidden'}
@@ -1484,7 +1532,7 @@ function HomePage() {
 
                 {/* closing card */}
                 <div ref={refs.filmEnd} className="absolute inset-0 z-[46] flex flex-col items-center justify-center bg-black/70 px-5 text-center opacity-0" style={{ pointerEvents: 'none' }}>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.6em] text-[#f5d35e]">Fin · to be continued in Mumbai</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.6em] text-[#f5d35e]">Fin · to be continued in New Delhi</p>
                   <h2 className="bds-d mt-4 text-4xl uppercase leading-[.96] sm:text-5xl md:text-6xl">
                     See the <span className="bds-gold-text">full gallery</span>
                   </h2>
@@ -1552,12 +1600,12 @@ function HomePage() {
           <div className="bds-reel relative">
             <div className="bds-sprockets" aria-hidden="true" />
             <ul className="bds-reel-track flex snap-x gap-3 overflow-x-auto px-5 py-5 md:px-10" aria-label="All photos">
-              {pickedRampPhotos.map((src, i) => (
+              {contactPhotos.map((src, i) => (
                 <li key={`${src}-${i}`} className="snap-start">
                   <button
                     type="button"
-                    onClick={() => setLb(i)}
-                    aria-label={`Open photo ${i + 1} of ${pickedRampPhotos.length}`}
+                    onClick={() => openPhoto(contactPhotos, i)}
+                    aria-label={`Open photo ${i + 1} of ${contactPhotos.length}`}
                     className="group relative block h-56 w-40 shrink-0 overflow-hidden rounded-md bg-zinc-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#f5d35e] md:h-72 md:w-52"
                   >
                     <img src={src} alt="" loading="lazy" className="h-full w-full object-cover object-top grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />
@@ -1576,7 +1624,7 @@ function HomePage() {
           <div
             role="dialog"
             aria-modal="true"
-            aria-label={`Photo ${lb + 1} of ${pickedRampPhotos.length}`}
+            aria-label={`Photo ${lb + 1} of ${photoCount}`}
             className="bds-lightbox fixed inset-0 z-[80] flex items-center justify-center bg-black/95 p-4 backdrop-blur-sm md:p-10"
             onClick={(e) => e.target === e.currentTarget && setLb(-1)}
             onTouchStart={(e) => (lbTouch.current = e.touches[0].clientX)}
@@ -1585,7 +1633,7 @@ function HomePage() {
               if (Math.abs(dx) > 50) lbGo(dx < 0 ? 1 : -1);
             }}
           >
-            <img key={lb} src={pickedRampPhotos[lb]} alt={`Bharat Designer Show, photo ${lb + 1}`} className="bds-lb-img max-h-full max-w-full rounded-2xl border border-[#d4af37]/40 object-contain shadow-[0_40px_120px_-20px_rgba(212,175,55,.35)]" />
+            <img key={lb} src={lbPhotos[lb]} alt={`Bharat Designer Show, photo ${lb + 1}`} className="bds-lb-img max-h-full max-w-full rounded-2xl border border-[#d4af37]/40 object-contain shadow-[0_40px_120px_-20px_rgba(212,175,55,.35)]" />
             <button ref={lbClose} type="button" onClick={() => setLb(-1)} aria-label="Close" className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-[#d4af37]/60 text-xl text-[#f5d35e] transition hover:bg-[#c99824]/20 md:right-8 md:top-8">
               ×
             </button>
@@ -1596,7 +1644,7 @@ function HomePage() {
               →
             </button>
             <span className="bds-d absolute bottom-5 left-1/2 -translate-x-1/2 text-sm text-white/70">
-              <span className="bds-gold-text">{String(lb + 1).padStart(2, '0')}</span> / {String(pickedRampPhotos.length).padStart(2, '0')}
+              <span className="bds-gold-text">{String(lb + 1).padStart(2, '0')}</span> / {String(photoCount).padStart(2, '0')}
             </span>
           </div>
         )}
@@ -1651,9 +1699,9 @@ function HomePage() {
         {/* ═════ 8 · ORGANISER ═════ */}
        <section className="bds-gold-border relative overflow-hidden border-t bg-black px-5 py-16 md:px-10 md:py-24" aria-label="Organised by Dreamz production house pvt Ltd">
           <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[auto_1fr]">
-            <div className="relative mx-auto h-44 w-44 md:h-56 md:w-56">
-              <RingText text="Dreamz production house pvt Ltd ✦ New Delhi ✦ " size={224} className="bds-ring absolute inset-0 h-full w-full text-[#f5d35e]" />
-              <img src={dreamzLogo} alt="Dreamz production house pvt Ltd logo" className="absolute inset-[22%] h-[56%] w-[56%] rounded-full border border-[#d4af37]/60 object-cover" />
+            <div className="relative mx-auto h-64 w-64 md:h-80 md:w-80">
+              <RingText text="Dreamz production house pvt Ltd ✦ New Delhi ✦ " size={224} fit className="bds-ring absolute inset-0 h-full w-full text-[#f5d35e]" />
+              <img src={dreamzLogo} alt="Dreamz production house pvt Ltd logo" className="absolute inset-[15%] h-[70%] w-[70%] rounded-full border border-[#d4af37]/60 bg-black object-contain p-[9%]" />
             </div>
             <div>
               <Eyebrow reduced={reduced}>Organised by</Eyebrow>
@@ -1706,7 +1754,7 @@ function HomePage() {
             </div>
 
             {/* partner spotlight cards */}
-            <div className="grid gap-4 md:grid-cols-3">
+            <div className="grid gap-4 md:grid-cols-2">
               {partners.map((p, i) => (
                 <article
                   key={p.name}
@@ -1717,7 +1765,7 @@ function HomePage() {
                   <span className="bds-brand-shine pointer-events-none absolute inset-0" aria-hidden="true" />
                   <div className="relative flex items-center gap-4">
                     {p.logo ? (
-                      <img src={p.logo} alt={`${p.name} logo`} className="h-16 w-16 rounded-full border border-[#d4af37]/60 object-cover transition duration-700 group-hover:rotate-[360deg]" />
+                      <img src={p.logo} alt={`${p.name} logo`} className="h-20 w-20 rounded-full border border-[#d4af37]/60 bg-black object-contain p-2.5 transition duration-700 group-hover:rotate-[360deg]" />
                     ) : (
                       <span className="bds-gold-bg bds-d flex h-16 w-16 items-center justify-center rounded-full text-2xl text-black transition duration-700 group-hover:rotate-[360deg]">
                         {initials(p.name)}
@@ -1740,7 +1788,7 @@ function HomePage() {
                 <span>
                   <span className="bds-d mt-8 block text-2xl uppercase leading-tight md:text-3xl">Your brand here</span>
                   <span className="mt-2 flex items-center gap-2 text-sm font-light text-white/60">
-                    Sponsor Season 04 in Mumbai <span className="text-[#f5d35e] transition-transform group-hover:translate-x-1">→</span>
+                    Sponsor Season 04 in New Delhi <span className="text-[#f5d35e] transition-transform group-hover:translate-x-1">→</span>
                   </span>
                 </span>
               </a>
@@ -1753,9 +1801,20 @@ function HomePage() {
             {[press, [...press].reverse()].map((row, ri) => (
               <div key={ri} className="bds-marquee overflow-hidden border-y border-white/10 py-4">
                 <div className="bds-track flex w-max items-center gap-10 whitespace-nowrap" style={{ animation: `${ri ? 'bds-tickr' : 'bds-tick'} ${ri ? 46 : 40}s linear infinite` }}>
-                  {[...row, ...row, ...row, ...row].map((name, i) => (
+                  {[...row, ...row, ...row, ...row].map(({ name, url }, i) => (
                     <React.Fragment key={`${ri}-${i}`}>
-                      <span className="bds-press bds-d text-4xl uppercase leading-none md:text-6xl">{name}</span>
+                      <a
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Read the ${name} article`}
+                        /* the names repeat to fill the row: keyboards and screen readers get each one once */
+                        aria-hidden={ri > 0 || i >= row.length || undefined}
+                        tabIndex={ri > 0 || i >= row.length ? -1 : undefined}
+                        className="bds-press bds-d text-4xl uppercase leading-none md:text-6xl"
+                      >
+                        {name}
+                      </a>
                       <span className="text-[#d4af37]" aria-hidden="true">✦</span>
                     </React.Fragment>
                   ))}
