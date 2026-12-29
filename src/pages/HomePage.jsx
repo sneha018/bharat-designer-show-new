@@ -4,7 +4,6 @@ import Meta from '../components/Meta.jsx';
 import dreamzLogo from '../assets/images/dreamz_logo.jpg';
 import season1HeroImg from '../assets/images/hero/230A1957.jpg';
 import season2Img from '../assets/images/season2/IMG_5236.JPG';
-import season3AboutImg from '../assets/images/bds-aboutus.webp';
 import aboutRunwayImg from '../assets/images/hero/230A1927.jpg';
 
 /* ═══════════════════════════════ LINKS ═══════════════════════════════
@@ -61,28 +60,24 @@ const seasons = [
     city: 'Noida Film City',
     when: '10–12 Jan 2025',
     line: 'The first runway. Established and emerging designers, with Dubai Beauty School on makeup.',
-    image: season1HeroImg,
   },
   {
     no: '02',
     city: 'Noida Film City',
     when: '3–5 Oct 2025',
     line: 'An all-white theme, and India’s first pre-bidding format: designers chose their own models.',
-    image: season2Img,
   },
   {
     no: '03',
     city: 'New Delhi',
     when: '1–4 Oct 2026',
     line: 'No fixed theme, complete creative freedom. Actors and pageant winners walked the ramp across four days.',
-    image: season3AboutImg,
   },
   {
     no: '04',
     city: 'New Delhi',
     when: 'April · Coming soon',
     line: 'The show returns to New Delhi. Designer registrations are open now.',
-    image: null,
     upcoming: true,
   },
 ];
@@ -153,21 +148,28 @@ const contactPhotos = [
 ].map((path) => encodeURI(path));
 
 /* Instagram reels. The cover comes from Instagram, so a new reel only needs its id (instagram.com/reel/ID/).
+   A line with an empty id is not shown on the site.
    external: Instagram does not let this reel play on other websites, so a tap opens it on Instagram. */
 const moments = [
-  { id: 'Dfjjc_BR_Ka' },
-  { id: 'DeWClQqxUzZ' },
-  { id: 'Ded2hLDxdcl' },
-  { id: 'DeTiNdzRX1H', external: true },
-  { id: 'DeeymkCSuSg', external: true },
-  { id: 'DePKcYkS51I', external: true },
-  { id: 'DehNc0wSOLi', external: true },
-  { id: 'DeTx-r1xW00' },
-  { id: 'Dev1i0fhu_a' },
-  { id: 'DebFyhTxCUf' },
-  { id: 'DeO2uhKSr-R' },
-  { id: 'DeQzKd6xbAv' },
-];
+  /* designers ticked by the client */
+  { name: 'Ramesh Dembla', id: 'DeQzKd6xbAv' },
+  { name: 'Rajdeep Ranawat', id: 'DebFyhTxCUf' },
+  { name: 'Pallavi Jaipur', id: 'DeTx-r1xW00' },
+  { name: 'Nitin Singh', id: 'DeO2uhKSr-R' },
+  { name: 'Manisha Soni', id: 'DeWClQqxUzZ' },
+  { name: 'Harshita', id: 'Ded2hLDxdcl' },
+  { name: 'Daga Label Garvit', id: '' }, // paste the reel id between the quotes
+  { name: 'Karma Code', id: '' }, // paste the reel id between the quotes
+  { name: 'Khazani', id: '' }, // paste the reel id between the quotes
+  { name: 'Tina Ranka', id: '' }, // paste the reel id between the quotes
+  /* the other reels */
+  { name: 'Aslam Khan with Celina Jaitly', id: 'DehNc0wSOLi', external: true },
+  { name: 'Ashfaque Ahmad', id: 'DeTiNdzRX1H', external: true },
+  { name: 'Bharti Mittal', id: 'DeeymkCSuSg', external: true },
+  { name: 'Shobhit & Amit', id: 'DePKcYkS51I', external: true },
+  { name: 'Aslam Khan, red carpet', id: 'Dfjjc_BR_Ka' },
+  { name: 'Season 3 runway', id: 'Dev1i0fhu_a' },
+].filter((m) => m.id);
 
 /* Testimonials: celebrity guests from the client's WhatsApp list.
    No quotes were supplied, so none are shown. Add a real `quote` and it appears on the card. */
@@ -381,7 +383,6 @@ function useScrollEngine(r, reduced) {
 
       /* WRITE */
       if (r.bar.current) r.bar.current.style.transform = `scaleX(${(docH > 0 ? clamp(window.scrollY / docH) : 0).toFixed(4)})`;
-      if (r.ring.current && !reduced) r.ring.current.style.rotate = `${(window.scrollY * 0.06).toFixed(2)}deg`;
       if (reduced) return;
 
       items.forEach((el, i) => {
@@ -402,7 +403,7 @@ function useScrollEngine(r, reduced) {
         const insetX = (1 - e) * (vw < 768 ? 14 : 34);
         const round = (1 - e) * 28;
         if (r.zoomFrame.current) r.zoomFrame.current.style.clipPath = `inset(${insetY.toFixed(2)}% ${insetX.toFixed(2)}% round ${round.toFixed(1)}px)`;
-        if (r.zoomImg.current) r.zoomImg.current.style.transform = `scale(${(1.35 - 0.35 * e).toFixed(4)})`;
+        if (r.zoomImg.current) r.zoomImg.current.style.transform = `translate3d(0, ${((1 - e) * (vw < 768 ? 13 : -4)).toFixed(2)}%, 0) scale(${(1.35 - 0.35 * e).toFixed(4)})`; // a small shift keeps the face clear of the words
         if (r.zoomL.current) {
           r.zoomL.current.style.transform = `translate3d(${(-e * 60).toFixed(2)}vw,0,0)`;
           r.zoomL.current.style.opacity = (1 - e).toFixed(3);
@@ -417,13 +418,6 @@ function useScrollEngine(r, reduced) {
           r.zoomCopy.current.style.transform = `translate3d(0, ${((1 - c) * 50).toFixed(1)}px, 0)`;
         }
         if (r.zoomShade.current) r.zoomShade.current.style.opacity = (c * 0.75).toFixed(3);
-      }
-
-      /* the floating sticker steps aside while the film plays */
-      if (r.sticker.current && filmR) {
-        const inFilm = filmR.top < vh * 0.5 && filmR.bottom > vh * 0.5;
-        r.sticker.current.style.opacity = inFilm ? '0' : '';
-        r.sticker.current.style.pointerEvents = inFilm ? 'none' : '';
       }
 
       /* 3 ─ The film: scroll scrubs through the frames like a playhead */
@@ -649,7 +643,6 @@ function HomePage() {
   const refs = React.useMemo(
     () => ({
       bar: React.createRef(),
-      ring: React.createRef(),
       zoom: React.createRef(),
       zoomFrame: React.createRef(),
       zoomImg: React.createRef(),
@@ -659,7 +652,6 @@ function HomePage() {
       zoomShade: React.createRef(),
       assemble: React.createRef(),
       film: React.createRef(),
-      sticker: React.createRef(),
       filmTitle: React.createRef(),
       filmEnd: React.createRef(),
       filmTime: React.createRef(),
@@ -678,21 +670,6 @@ function HomePage() {
   const trailRef = React.useRef(null);
   const trailPhotos = React.useMemo(() => pickedRampPhotos.slice(3, 17), []);
   useRunwayTrail(trailRef, trailPhotos, reduced);
-
-  /* Seasons: hovering a row shows that season's photo following the cursor */
-  const [hover, setHover] = React.useState(-1);
-  const listRef = React.useRef(null);
-  const floatRef = React.useRef(null);
-  const lastX = React.useRef(0);
-  const onListMove = (e) => {
-    if (reduced || e.pointerType !== 'mouse' || !floatRef.current || !listRef.current) return;
-    const b = listRef.current.getBoundingClientRect();
-    const x = e.clientX - b.left;
-    const y = e.clientY - b.top;
-    const rot = clamp((x - lastX.current) * 0.6, -12, 12);
-    lastX.current = x;
-    floatRef.current.style.transform = `translate3d(${x.toFixed(0)}px, ${y.toFixed(0)}px, 0) translate(-50%, -50%) rotate(${rot.toFixed(1)}deg)`;
-  };
 
   /* Stars */
   const [ti, setTi] = React.useState(0);
@@ -844,7 +821,6 @@ function HomePage() {
         .bds-row-fill { transform: scaleY(0); transform-origin: bottom; transition: transform .55s cubic-bezier(.77,0,.18,1); }
         .bds-row:hover .bds-row-city { color: #000; letter-spacing: .02em; }
         .bds-row-city { transition: color .4s, letter-spacing .6s cubic-bezier(.16,1,.3,1); }
-        .bds-float { transition: transform .35s cubic-bezier(.16,1,.3,1), opacity .35s ease; will-change: transform; }
 
         /* hero */
         .bds-hero { --mx: 0; --my: 0; --sx: 70%; --sy: 40%; }
@@ -874,7 +850,6 @@ function HomePage() {
         .bds-lightbox { animation: bds-pop .35s ease both; }
         .bds-lb-img { animation: bds-lb-in .45s cubic-bezier(.16,1,.3,1) both; }
 
-        .bds-sticker { transition: opacity .4s ease; }
         /* the film */
         .bds-frame { will-change: clip-path; }
         .bds-film-grain { background-image: ${GRAIN}; mix-blend-mode: overlay; opacity: .16; animation: bds-grain .5s steps(4) infinite; }
@@ -924,21 +899,6 @@ function HomePage() {
       <div className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] bg-white/10">
         <div ref={refs.bar} className="bds-gold-bg h-full origin-left" style={{ transform: 'scaleX(0)' }} />
       </div>
-
-      {/* Floating sticker: always one tap from registering for Season 04 */}
-      <a
-        ref={refs.sticker}
-        href={REGISTER_URL}
-        aria-label="Season 04 New Delhi, April: designer registration"
-        className="bds-sticker group fixed bottom-6 right-6 z-40 hidden h-28 w-28 items-center justify-center md:flex"
-      >
-        <span ref={refs.ring} className="absolute inset-0 block">
-          <RingText text="Season 04 ✦ New Delhi ✦ " size={112} className="bds-ring h-full w-full text-[#f5d35e]" />
-        </span>
-        <span className="bds-gold-bg flex h-14 w-14 items-center justify-center rounded-full text-xl text-black shadow-[0_10px_40px_-8px_rgba(245,211,94,.8)] transition-transform duration-500 group-hover:rotate-45 group-hover:scale-110">
-          ↗
-        </span>
-      </a>
 
       <div className="bds-b bg-black font-normal text-white">
         {/* ═════ HERO: same layout, now with a spotlight, a 3-column wall that leans with the mouse,
@@ -1081,20 +1041,18 @@ function HomePage() {
                 className="h-full w-full object-cover object-top"
                 style={{ transform: reduced ? 'none' : 'scale(1.35)', willChange: 'transform' }}
               />
+              {/* a light shade so the words stay easy to read: /30 = 30% */}
+              <div className="absolute inset-0 bg-black/30" />
               <div ref={refs.zoomShade} className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/10" style={{ opacity: reduced ? 0.75 : 0 }} />
             </div>
 
             {!reduced && (
-              <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                <span ref={refs.zoomL} className="bds-d absolute right-1/2 mr-[2vw] text-right text-4xl uppercase leading-[.96] sm:text-5xl md:text-6xl">
-                  Come for
-                  <br />
-                  the fashion.
+              <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center whitespace-nowrap uppercase">
+                <span ref={refs.zoomL} className="bds-d block text-[clamp(1.15rem,6.6vw,3.75rem)] leading-none">
+                  Bharat <span className="bds-gold-text">Designer Show</span>
                 </span>
-                <span ref={refs.zoomR} className="bds-d bds-gold-text absolute left-1/2 ml-[2vw] text-4xl uppercase leading-[.96] sm:text-5xl md:text-6xl">
-                  Stay for
-                  <br />
-                  the feeling.
+                <span ref={refs.zoomR} className="bds-d mt-[.3em] block text-[clamp(.83rem,4.75vw,2.7rem)] leading-none">
+                  Brings India to the runway.
                 </span>
               </div>
             )}
@@ -1107,10 +1065,13 @@ function HomePage() {
               <div className="mx-auto grid max-w-7xl items-end gap-10 lg:grid-cols-2">
                 <div>
                   <p className="bds-gold-text text-[10px] font-bold uppercase tracking-[0.5em]">About the Show</p>
-                  <h2 className="bds-d mt-3 text-4xl uppercase leading-[.96] sm:text-5xl md:text-6xl">
-                    Come for the fashion.
-                    <br />
-                    <span className="bds-gold-text">Stay for the feeling.</span>
+                  <h2 className="bds-d mt-4 whitespace-nowrap uppercase leading-none">
+                    <span className="block text-[clamp(1.15rem,6.6vw,3.75rem)] lg:text-[clamp(1.9rem,3.2vw,2.85rem)]">
+                      Bharat <span className="bds-gold-text">Designer Show</span>
+                    </span>
+                    <span className="mt-[.35em] block text-[clamp(.83rem,4.75vw,2.7rem)] lg:text-[clamp(1.37rem,2.3vw,2.05rem)]">
+                      Brings India to the runway.
+                    </span>
                   </h2>
                 </div>
                 <div>
@@ -1144,7 +1105,7 @@ function HomePage() {
           </div>
         </section>
 
-        {/* ═════ 2 · SEASONS: an editorial index. Hover a city and its photo follows your cursor ═════ */}
+        {/* ═════ 2 · SEASONS: an editorial index. one row per season ═════ */}
         <section id="seasons" className="relative bg-black px-5 py-16 md:px-10 md:py-24">
           <div className="mx-auto max-w-7xl">
             <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
@@ -1156,54 +1117,15 @@ function HomePage() {
                   <Split text="One story." start={2} />
                 </h2>
               </div>
-              <p className="hidden max-w-xs text-sm font-light leading-7 text-white/60 md:block md:text-base">Hover a season to see it. Next stop: New Delhi.</p>
+              <p className="hidden max-w-xs text-sm font-light leading-7 text-white/60 md:block md:text-base">Next stop: New Delhi.</p>
             </div>
 
-            <div
-              ref={listRef}
-              className="relative"
-              onPointerMove={onListMove}
-              onPointerLeave={() => setHover(-1)}
-            >
-              {/* the floating photo (desktop) */}
-              <div
-                ref={floatRef}
-                aria-hidden="true"
-                className="bds-float pointer-events-none absolute left-0 top-0 z-20 hidden w-[260px] md:block"
-                style={{ opacity: hover >= 0 ? 1 : 0 }}
-              >
-                <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-[#f5d35e]/60 shadow-[0_40px_80px_-20px_rgba(0,0,0,.9)]">
-                  {seasons.map((x, i) =>
-                    x.image ? (
-                      <img
-                        key={x.no}
-                        src={x.image}
-                        alt=""
-                        className="absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-300"
-                        style={{ opacity: hover === i ? 1 : 0 }}
-                      />
-                    ) : (
-                      <div
-                        key={x.no}
-                        className="absolute inset-0 flex flex-col items-center justify-center bg-[radial-gradient(circle_at_50%_40%,rgba(245,211,94,.35),#0b0a08_70%)] transition-opacity duration-300"
-                        style={{ opacity: hover === i ? 1 : 0 }}
-                      >
-                        <span className="bds-d bds-gold-text text-2xl uppercase md:text-4xl">New Delhi</span>
-                        <span className="mt-2 text-xs uppercase tracking-[0.3em] text-white/70">Coming soon</span>
-                      </div>
-                    )
-                  )}
-                </div>
-              </div>
-
+            <div className="relative">
               {seasons.map((x, i) => (
                 <a
                   key={x.no}
                   href={x.upcoming ? REGISTER_URL : '/gallery'}
                   data-reveal=""
-                  onPointerEnter={() => setHover(i)}
-                  onFocus={() => setHover(i)}
-                  onBlur={() => setHover(-1)}
                   className="bds-row group relative block py-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#f5d35e] md:py-8"
                 >
                   <span className="bds-row-line bds-gold-bg absolute inset-x-0 top-0 h-px" style={{ transitionDelay: `${i * 120}ms` }} />
@@ -1227,10 +1149,6 @@ function HomePage() {
                       {x.when}
                     </span>
                   </span>
-                  {/* mobile: show the photo inline */}
-                  {x.image ? (
-                    <img src={x.image} alt={`Season ${x.no}, ${x.city}`} loading="lazy" className="relative mt-4 aspect-[16/10] w-full rounded-2xl object-cover object-top md:hidden" />
-                  ) : null}
                 </a>
               ))}
               <span className="bds-gold-bg block h-px w-full" />
@@ -1332,7 +1250,7 @@ function HomePage() {
                     {loadedReels.current.has(m.id) && (
                       <iframe
                         src={`https://www.instagram.com/reel/${m.id}/embed/`}
-                        title={`Bharat Designer Show reel ${i + 1}`}
+                        title={`Bharat Designer Show reel: ${m.name}`}
                         loading="lazy"
                         scrolling="no"
                         allow="autoplay; encrypted-media; fullscreen"
