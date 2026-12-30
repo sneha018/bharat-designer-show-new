@@ -1,7 +1,6 @@
 import React from 'react';
 import Meta from '../components/Meta.jsx';
 
-import dreamzLogo from '../assets/images/dreamz_logo.jpg';
 import season1HeroImg from '../assets/images/hero/230A1957.jpg';
 import season2Img from '../assets/images/season2/IMG_5236.JPG';
 import aboutRunwayImg from '../assets/images/hero/230A1927.jpg';
@@ -9,12 +8,8 @@ import aboutRunwayImg from '../assets/images/hero/230A1927.jpg';
 /* ═══════════════════════════════ LINKS ═══════════════════════════════
    Change these in one place. Empty strings are hidden automatically. */
 const REGISTER_URL = '/contact'; // designer registration page (change to your registration route if different)
-const IG = 'https://www.instagram.com/bharat_designer_show/';
 const IG_REELS = 'https://www.instagram.com/bharat_designer_show/reels/';
-const DREAMZ_IG = 'https://www.instagram.com/dreamzproductionhouse_/';
-const DREAMZ_SITE = ''; // Dreamz Production House main website, add when it is live
-const LINKEDIN = ''; // add the LinkedIn page URL
-const GOOGLE_BUSINESS = ''; // add the Google Business profile URL
+const DREAMZ_SITE = 'https://www.dreamzproductionhouse.com/'; // Dreamz Production House website
 
 /* ═══════════════════════════════ DATA ═══════════════════════════════ */
 
@@ -120,8 +115,8 @@ const heroImages = [
 const colA = heroImages.filter((_, idx) => idx % 2 === 0);
 const colB = heroImages.filter((_, idx) => idx % 2 !== 0);
 const heroCols = [0, 1, 2].map((c) => heroImages.filter((_, i) => i % 3 === c));
-/* the frames that play in the gallery film: public/film/film1.JPG to film10.JPG */
-const filmFrames = Array.from({ length: 10 }, (_, i) => `/film/film${i + 1}.JPG`);
+/* the frames that play in the gallery film: public/film/film1.JPG to film10.JPG (the second frame is public/hero/r1.JPG) */
+const filmFrames = Array.from({ length: 10 }, (_, i) => (i === 1 ? '/hero/r1.JPG' : `/film/film${i + 1}.JPG`));
 /* the photos on the contact sheet, all from public/hero */
 const contactPhotos = [
   '/hero/s50.JPG',
@@ -186,8 +181,11 @@ const testimonials = [
 ];
 
 const partners = [
-  { name: 'Dreamz Production House', role: 'Organiser', logo: dreamzLogo },
+  { name: 'Dreamz Production House', role: 'Organiser', logo: '/logo/dreamz-logo.png.webp' },
 ];
+/* the curved wall of looks after the seasons: 12 tall photos from public/hero */
+const wallLooks = ['sb8', 'sc1', 's3r1', 's36', 'sbb4', 's3r2', 's32', 's3r6', 's33', 's40', 's34', 's35'].map((n) => `/hero/${n}.JPG`);
+
 /* each name opens that outlet's article about the show */
 const press = [
   { name: 'Outlook India', url: 'https://www.outlookindia.com/xhub/featured-insights/bharat-designer-show-makes-a-statement-with-a-stunning-display-of-style-and-innovation' },
@@ -197,16 +195,10 @@ const press = [
   { name: 'Fashion Value Chain', url: 'https://fashionvaluechain.com/bharat-designer-show-season-2-wows-with-style-and-innovation/' },
 ];
 
-const dreamzServices = [
-  'Fashion shows',
-  'Beauty pageants',
-  'Movie production',
-  'Web series',
-  'Casting',
-  'Ad-making',
-  'Dubai Beauty School',
-];
-const DREAMZ_ADDRESS = 'C-79 Basement, Shivalik Colony, Malviya Nagar, New Delhi 110017';
+const dreamzWork = ['Fashion shows', 'Beauty pageants', 'Movies', 'Web series', 'Ad films', 'Casting', 'Dubai Beauty School'];
+/* the official logo, in public/logo */
+const DREAMZ_LOGO = '/logo/dreamz-logo.png.webp';
+
 
 const faqs = [
   {
@@ -547,68 +539,88 @@ function Scramble({ text, className, as: Tag = 'span', reduced }) {
   );
 }
 
-/* Runway trail: moving the mouse leaves a trail of runway photos.
-   On touch screens the trail walks itself while the section is on screen. */
-function useRunwayTrail(areaRef, photos, reduced) {
+/* The curved wall turns slowly by itself while it is on screen, and follows a drag or a swipe */
+function CurvedWall({ photos, reduced }) {
+  const box = React.useRef(null);
+  const ring = React.useRef(null);
   React.useEffect(() => {
-    const area = areaRef.current;
-    if (!area || reduced) return undefined;
-    let n = 0;
-    let lx = -999;
-    let ly = -999;
-    let z = 1;
-    const spawn = (x, y, dx) => {
-      const img = document.createElement('img');
-      img.src = photos[n++ % photos.length];
-      img.alt = '';
-      img.className = 'bds-trail';
-      img.style.left = `${x}px`;
-      img.style.top = `${y}px`;
-      img.style.zIndex = String(z++);
-      img.style.setProperty('--r', `${clamp(dx * 0.4, -14, 14).toFixed(1)}deg`);
-      area.appendChild(img);
-      setTimeout(() => img.remove(), 1500);
-      while (area.querySelectorAll('.bds-trail').length > 14) area.querySelector('.bds-trail')?.remove();
+    const el = box.current;
+    if (!el || !ring.current) return undefined;
+    let raf = 0;
+    let last = 0;
+    let angle = 0;
+    let speed = 0; // left over from a swipe
+    let drag = null;
+    const paint = () => {
+      ring.current.style.transform = `translateZ(calc(var(--r) * .92)) rotateY(${angle.toFixed(3)}deg)`;
     };
-    const onMove = (e) => {
-      if (e.pointerType !== 'mouse') return;
-      const b = area.getBoundingClientRect();
-      const x = e.clientX - b.left;
-      const y = e.clientY - b.top;
-      const dx = x - lx;
-      if (Math.hypot(dx, y - ly) > 85) {
-        spawn(x, y, dx);
-        lx = x;
-        ly = y;
+    const tick = (now) => {
+      const dt = Math.min(50, now - (last || now));
+      last = now;
+      if (!drag) {
+        angle += dt * ((reduced ? 0 : 0.0048) + speed);
+        speed *= Math.pow(0.996, dt);
+        paint();
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    const start = () => {
+      if (!raf) {
+        last = 0;
+        raf = requestAnimationFrame(tick);
       }
     };
-    /* auto-walk for touch devices / no mouse */
-    let auto = 0;
-    let t = 0;
-    const coarse = window.matchMedia('(hover: none)').matches;
-    const step = () => {
-      const b = area.getBoundingClientRect();
-      t += 0.55;
-      const x = b.width * (0.5 + 0.38 * Math.sin(t * 0.9));
-      const y = b.height * (0.5 + 0.3 * Math.sin(t * 1.7));
-      spawn(x, y, Math.cos(t * 0.9) * 40);
+    const stop = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
     };
-    const io =
-      coarse && 'IntersectionObserver' in window
-        ? new IntersectionObserver(([e]) => {
-            clearInterval(auto);
-            if (e.isIntersecting) auto = setInterval(step, 260);
-          })
-        : null;
-    io?.observe(area);
-    area.addEventListener('pointermove', onMove, { passive: true });
+    const down = (e) => {
+      drag = { x: e.clientX, t: performance.now() };
+      speed = 0;
+      el.setPointerCapture?.(e.pointerId);
+    };
+    const move = (e) => {
+      if (!drag) return;
+      const now = performance.now();
+      const turn = (e.clientX - drag.x) * -0.085;
+      angle += turn;
+      speed = clamp(turn / Math.max(8, now - drag.t), -0.09, 0.09);
+      drag = { x: e.clientX, t: now };
+      paint();
+    };
+    const up = () => {
+      drag = null;
+    };
+    paint();
+    el.addEventListener('pointerdown', down);
+    el.addEventListener('pointermove', move);
+    el.addEventListener('pointerup', up);
+    el.addEventListener('pointercancel', up);
+    let io = null;
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()));
+      io.observe(el);
+    } else start();
     return () => {
       io?.disconnect();
-      clearInterval(auto);
-      area.removeEventListener('pointermove', onMove);
-      area.querySelectorAll('.bds-trail').forEach((el) => el.remove());
+      stop();
+      el.removeEventListener('pointerdown', down);
+      el.removeEventListener('pointermove', move);
+      el.removeEventListener('pointerup', up);
+      el.removeEventListener('pointercancel', up);
     };
-  }, [areaRef, photos, reduced]);
+  }, [reduced]);
+  return (
+    <div ref={box} className="bds-curve relative" role="img" aria-label="Twelve looks from the Bharat Designer Show runway">
+      <div ref={ring} className="bds-curve-ring">
+        {photos.map((src, i) => (
+          <div key={src} className="bds-curve-look" style={{ transform: `rotateY(${(360 / photos.length) * i}deg) translateZ(calc(var(--r) * -1))` }}>
+            <img src={src} alt="" loading="lazy" draggable="false" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 /* Circular text (SVG textPath). `fit` spreads the letters so they close the circle */
@@ -667,10 +679,6 @@ function HomePage() {
   refs.filmThumbs = filmThumbs;
   useScrollEngine(refs, reduced);
   useReveal();
-
-  const trailRef = React.useRef(null);
-  const trailPhotos = React.useMemo(() => pickedRampPhotos.slice(3, 17), []);
-  useRunwayTrail(trailRef, trailPhotos, reduced);
 
   /* Stars */
   const [ti, setTi] = React.useState(0);
@@ -762,13 +770,6 @@ function HomePage() {
     }
   }, [lb]);
 
-  const socials = [
-    ['Instagram', IG],
-    ['Dreamz on Instagram', DREAMZ_IG],
-    ['LinkedIn', LINKEDIN],
-    ['Google', GOOGLE_BUSINESS],
-  ].filter(([, url]) => url);
-
   return (
     <>
       <Meta
@@ -787,9 +788,6 @@ function HomePage() {
         @keyframes bds-tickr { from { transform: translateX(-50%); } to { transform: translateX(0); } }
         @keyframes bds-spin { to { transform: rotate(360deg); } }
         @keyframes bds-pulse { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
-        @keyframes bds-trail { 0% { opacity: 0; transform: translate(-50%,-50%) scale(.6) rotate(var(--r)); }
-          15% { opacity: 1; transform: translate(-50%,-50%) scale(1) rotate(var(--r)); }
-          100% { opacity: 0; transform: translate(-50%,-50%) scale(.9) rotate(var(--r)); filter: blur(4px); } }
         @keyframes bds-pop { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: none; } }
         .bds-cols:hover .bds-col, .bds-marquee:hover .bds-track { animation-play-state: paused; }
 
@@ -872,10 +870,14 @@ function HomePage() {
         .bds-press { color: transparent; -webkit-text-stroke: 1px rgba(245,211,94,.5); transition: color .4s, -webkit-text-stroke-color .4s; }
         .bds-press:hover { color: #f5d35e; -webkit-text-stroke-color: #f5d35e; }
 
-        /* runway trail */
-        .bds-trail { position: absolute; width: clamp(120px, 14vw, 210px); aspect-ratio: 3/4; object-fit: cover; object-position: top;
-          border-radius: 14px; border: 1px solid rgba(245,211,94,.55); box-shadow: 0 30px 60px -20px rgba(0,0,0,.9);
-          pointer-events: none; animation: bds-trail 1.5s cubic-bezier(.16,1,.3,1) forwards; }
+        /* the curved wall of looks: 12 photos stand in a circle and we look from the inside */
+        .bds-curve { --w: clamp(168px, 23vw, 350px); --r: calc(var(--w) * 1.93); height: calc(var(--w) * 1.62); perspective: calc(var(--w) * 3.4); overflow: hidden;
+          touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none;
+          -webkit-mask-image: linear-gradient(90deg, transparent, #000 13%, #000 87%, transparent); mask-image: linear-gradient(90deg, transparent, #000 13%, #000 87%, transparent); }
+        .bds-curve:active { cursor: grabbing; }
+        .bds-curve-ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; will-change: transform; transform: translateZ(calc(var(--r) * .92)) rotateY(0deg); }
+        .bds-curve-look { position: absolute; width: var(--w); height: calc(var(--w) * 1.5); left: calc(var(--w) / -2); top: calc(var(--w) * -.75); backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; background: #111; }
+        .bds-curve-look img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; pointer-events: none; }
 
         /* star ring */
         .bds-ring { animation: bds-spin 40s linear infinite; }
@@ -1063,7 +1065,7 @@ function HomePage() {
               className={`${reduced ? 'relative -mt-[45svh]' : 'absolute inset-x-0 bottom-0'} px-5 pb-14 md:px-12 md:pb-20`}
               style={{ opacity: reduced ? 1 : 0 }}
             >
-              <div className="mx-auto grid max-w-7xl items-end gap-10 lg:grid-cols-2">
+              <div className="mx-auto grid max-w-[1320px] items-end gap-10 lg:grid-cols-2">
                 <div>
                   <p className="bds-gold-text text-[10px] font-bold uppercase tracking-[0.5em]">About the Show</p>
                   <h2 className="bds-d mt-4 whitespace-nowrap uppercase leading-none">
@@ -1108,7 +1110,7 @@ function HomePage() {
 
         {/* ═════ 2 · SEASONS: an editorial index. one row per season ═════ */}
         <section id="seasons" className="relative bg-black px-5 py-16 md:px-10 md:py-24">
-          <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-[1320px]">
             <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
               <div>
                 <Eyebrow reduced={reduced}>The journey</Eyebrow>
@@ -1157,31 +1159,23 @@ function HomePage() {
           </div>
         </section>
 
-        {/* ═════ 3 · RUNWAY TRAIL: move your mouse to walk the runway ═════ */}
-        <section
-          ref={trailRef}
-          aria-label="Walk the runway"
-          className="relative flex h-[80svh] cursor-crosshair items-center justify-center overflow-hidden border-y border-white/10 bg-[#0b0b0b]"
-        >
-          <span aria-hidden="true" className="bds-d bds-outline pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 select-none whitespace-nowrap text-center text-7xl uppercase leading-none md:text-[10rem]">
-            Walk the runway
-          </span>
-          {reduced &&
-            trailPhotos.slice(0, 5).map((src, i) => (
-              <img
-                key={src}
-                src={src}
-                alt=""
-                className="absolute w-36 rounded-xl border border-[#f5d35e]/50 object-cover md:w-48"
-                style={{ aspectRatio: '3/4', left: `${12 + i * 17}%`, top: `${20 + (i % 2) * 22}%`, transform: `rotate(${(i - 2) * 5}deg)` }}
-              />
-            ))}
-          <div className="pointer-events-none relative z-[100] text-center">
-            <p className="bds-gold-text text-[10px] font-bold uppercase tracking-[0.5em]">Interactive</p>
-            <p className="mt-3 text-sm font-light text-white/70 md:text-base">
-              <span className="hidden md:inline">Move your cursor here to walk through every season.</span>
-              <span className="md:hidden">Every season, every look.</span>
-            </p>
+        {/* ═════ 3 · THE LOOKS: a curved wall of runway photos that turns around you ═════ */}
+        <section className="overflow-hidden bg-black pb-16 pt-6 md:pb-24 md:pt-10" aria-label="The looks">
+          <div className="px-5 text-center">
+            <h2 data-reveal="" className="bds-d text-4xl uppercase leading-[.98] sm:text-5xl md:text-6xl">
+              <Split text="Every look," />
+              <br />
+              <Split text="all around you." gold start={2} />
+            </h2>
+          </div>
+          <div className="mt-10 md:mt-12">
+            <CurvedWall photos={wallLooks} reduced={reduced} />
+          </div>
+          <div className="mt-9 flex flex-col items-center gap-5 px-5 text-center md:mt-11">
+            <p className="text-sm font-light text-white/70 md:text-base">Drag to look around the runway.</p>
+            <a href="/gallery" className="bds-gold-bg rounded-full px-8 py-3.5 text-sm font-medium text-black transition hover:brightness-110">
+              See the full gallery
+            </a>
           </div>
         </section>
 
@@ -1318,7 +1312,7 @@ function HomePage() {
         {/* ═════ 5 · TESTIMONIALS: a name index on the left, a spotlight stage on the right ═════ */}
         <section className="bds-gold-border relative overflow-hidden border-t bg-[#0b0b0b] px-5 py-16 md:px-10 md:py-24" aria-label="Testimonials">
           <span className="pointer-events-none absolute -right-40 top-10 h-[34rem] w-[34rem] rounded-full bg-[#c99824]/10 blur-[110px]" aria-hidden="true" />
-          <div className="relative mx-auto max-w-7xl">
+          <div className="relative mx-auto max-w-[1320px]">
             <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
               <div>
                 <Eyebrow reduced={reduced}>Testimonials</Eyebrow>
@@ -1504,7 +1498,7 @@ function HomePage() {
 
         {/* contact sheet: every photo on a draggable film reel */}
         <section className="bds-gold-border border-t bg-[#0b0b0b] py-14 md:py-20" aria-label="Contact sheet">
-          <div className="mx-auto mb-8 flex max-w-7xl flex-wrap items-end justify-between gap-6 px-5 md:px-10">
+          <div className="mx-auto mb-8 flex max-w-[1400px] flex-wrap items-end justify-between gap-6 px-5 md:px-10">
             <div>
               <Eyebrow reduced={reduced}>Contact sheet</Eyebrow>
               <p className="mt-3 max-w-md text-sm font-light leading-7 text-white/60 md:text-base">
@@ -1570,7 +1564,7 @@ function HomePage() {
 
         {/* ═════ 7 · Q&A ═════ */}
         <section id="faq" className="bds-gold-border border-t bg-[#0b0b0b] px-5 py-16 md:px-10 md:py-24" aria-label="Questions and answers">
-          <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.8fr_1.2fr]">
+          <div className="mx-auto grid max-w-[1320px] gap-12 lg:grid-cols-[.8fr_1.2fr]">
             <div className="lg:sticky lg:top-28 lg:self-start">
               <Eyebrow reduced={reduced}>Q &amp; A</Eyebrow>
               <h2 data-reveal="" className="bds-d mt-3 text-4xl uppercase leading-[.96] sm:text-5xl md:text-6xl">
@@ -1615,44 +1609,40 @@ function HomePage() {
           </div>
         </section>
 
-        {/* ═════ 8 · ORGANISER ═════ */}
-       <section className="bds-gold-border relative overflow-hidden border-t bg-black px-5 py-16 md:px-10 md:py-24" aria-label="Organised by Dreamz production house pvt Ltd">
-          <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[auto_1fr]">
-            <div className="relative mx-auto h-64 w-64 md:h-80 md:w-80">
-              <RingText text="Dreamz production house pvt Ltd ✦ New Delhi ✦ " size={224} fit className="bds-ring absolute inset-0 h-full w-full text-[#f5d35e]" />
-              <img src={dreamzLogo} alt="Dreamz production house pvt Ltd logo" className="absolute inset-[15%] h-[70%] w-[70%] rounded-full border border-[#d4af37]/60 bg-black object-contain p-[9%]" />
+        {/* ═════ 8 · ORGANISER: a photo from the show on one side, the logo and the work on the other ═════ */}
+        <section className="bds-gold-border relative overflow-hidden border-t bg-black py-16 text-white md:py-24" aria-label="Organised by Dreamz Production House Pvt Ltd">
+          <div className="mx-auto max-w-[1400px] px-5 md:px-10">
+            <div className="mb-10 flex flex-wrap items-end justify-between gap-6 md:mb-12">
+              <div>
+                <Eyebrow reduced={reduced}>The organiser</Eyebrow>
+                <h2 data-reveal="" className="bds-d mt-2 text-4xl uppercase leading-[.96] sm:text-5xl md:text-6xl">
+                  <Split text="Organised by" />
+                  <br className="sm:hidden" />
+                  <Split text="Dreamz" gold start={2} />
+                </h2>
+              </div>
+              <p className="max-w-md text-sm font-light leading-7 text-white/70 md:text-base">
+                The New Delhi team behind every season of Bharat Designer Show, founded by Sharad Chaudhary in 2015.
+              </p>
             </div>
-            <div>
-              <Eyebrow reduced={reduced}>Organised by</Eyebrow>
-              <h2 data-reveal="" className="bds-d mt-3 text-3xl uppercase leading-[.98] sm:text-4xl md:text-5xl">
-                <Split text="Dreamz" />
-                <Split text="production house pvt Ltd" gold start={1} />
-              </h2>
-              <p className="mt-4 max-w-2xl text-sm font-light leading-7 text-white/65 md:text-base">
-                A New Delhi event management and talent company, and the team behind every season of Bharat Designer Show.
-              </p>
-              <ul className="mt-6 flex flex-wrap gap-2" aria-label="What Dreamz production house pvt Ltd does">
-                {dreamzServices.map((sv) => (
-                  <li key={sv} className="rounded-full border border-white/15 px-4 py-2 text-xs uppercase tracking-wider text-white/80 transition hover:border-[#c99824]/70 hover:text-[#f5d35e]">
-                    {sv}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-6 flex items-start gap-2 text-sm font-light text-white/60">
-                <span aria-hidden="true" className="text-[#f5d35e]">◆</span>
-                {DREAMZ_ADDRESS}
-              </p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                {DREAMZ_SITE ? (
-                  <a href={DREAMZ_SITE} target="_blank" rel="noopener noreferrer" className="bds-gold-bg rounded-full px-7 py-3.5 text-sm font-medium text-black transition hover:brightness-110">
-                    Visit Dreamz production house pvt Ltd
-                  </a>
-                ) : null}
-                {socials.map(([label, url]) => (
-                  <a key={label} href={url} target="_blank" rel="noopener noreferrer" className="rounded-full border border-[#c99824]/70 px-6 py-3 text-sm font-medium text-[#f5d35e] transition hover:bg-[#c99824]/20">
-                    {label} ↗
-                  </a>
-                ))}
+
+            <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
+              <div className="group relative h-[400px] overflow-hidden bg-[#111] sm:h-[600px] lg:h-auto lg:min-h-[560px]">
+                <img src="/hero/sb10.JPG" alt="Designers and models on the Bharat Designer Show stage" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[50%_60%] transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]" />
+              </div>
+              <div className="flex flex-col justify-between gap-8">
+                <img src={DREAMZ_LOGO} alt="Dreamz Production House" loading="lazy" className="h-auto w-full max-w-[520px]" />
+                <ul className="border-t border-[#c99824]/50" aria-label="What Dreamz Production House does">
+                  {dreamzWork.map((w) => (
+                    <li key={w} className="bds-d group/row relative overflow-hidden border-b border-white/15 text-lg md:text-xl">
+                      <span className="bds-gold-bg absolute inset-0 origin-left scale-x-0 transition-transform duration-500 ease-out group-hover/row:scale-x-100" aria-hidden="true" />
+                      <span className="relative block py-2.5 transition-all duration-500 group-hover/row:translate-x-4 group-hover/row:text-black">{w}</span>
+                    </li>
+                  ))}
+                </ul>
+                <a href={DREAMZ_SITE} target="_blank" rel="noopener noreferrer" className="bds-gold-bg self-start rounded-full px-7 py-3.5 text-sm font-medium text-black transition hover:brightness-110">
+                  Visit Dreamz website
+                </a>
               </div>
             </div>
           </div>
@@ -1660,7 +1650,7 @@ function HomePage() {
 
         {/* ═════ 9 · TRUSTED BRANDS: partner spotlight cards + an "as seen in" press wall + sponsor call ═════ */}
         <section className="bds-gold-border relative overflow-hidden border-t bg-[#0b0b0b] py-16 text-white md:py-24" aria-label="Trusted brands">
-          <div className="mx-auto max-w-7xl px-5 md:px-10">
+          <div className="mx-auto max-w-[1400px] px-5 md:px-10">
             <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
               <div>
                 <Eyebrow reduced={reduced}>Partners, Sponsors & Media</Eyebrow>
@@ -1682,9 +1672,9 @@ function HomePage() {
                   className="bds-rv bds-brand group relative overflow-hidden rounded-3xl border border-[#d4af37]/35 bg-gradient-to-br from-[#16120a] to-black p-7"
                 >
                   <span className="bds-brand-shine pointer-events-none absolute inset-0" aria-hidden="true" />
-                  <div className="relative flex items-center gap-4">
+                  <div className="relative flex items-center justify-between gap-4">
                     {p.logo ? (
-                      <img src={p.logo} alt={`${p.name} logo`} className="h-20 w-20 rounded-full border border-[#d4af37]/60 bg-black object-contain p-2.5 transition duration-700 group-hover:rotate-[360deg]" />
+                      <img src={p.logo} alt={`${p.name} logo`} className="h-auto w-[min(17rem,62%)] object-contain" />
                     ) : (
                       <span className="bds-gold-bg bds-d flex h-16 w-16 items-center justify-center rounded-full text-2xl text-black transition duration-700 group-hover:rotate-[360deg]">
                         {initials(p.name)}

@@ -33,6 +33,9 @@ const DREAMZ_IG = 'https://www.instagram.com/dreamzproductionhouse_/';
 /* photos from public/hero (same folder as the home page) */
 const SLIDES = ['/hero/saa5.JPG', '/hero/s32.JPG', '/hero/sa2.JPG', '/hero/s35.JPG', '/hero/230A1374.jpg'].map((p) => encodeURI(p));
 
+/* the photo at the top of the page */
+const HERO_PHOTO = '/film/film5.JPG';
+
 const ROLES = ['Designer', 'Model', 'Brand / Sponsor', 'Media / Press', 'Guest / Other'];
 const ROLE_FROM_QUERY = { designer: 0, model: 1, sponsor: 2, media: 3, guest: 4 };
 
@@ -82,6 +85,22 @@ function Chars({ text, start = 0 }) {
         </span>
       ))}
     </span>
+  );
+}
+
+function PhoneIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="currentColor" aria-hidden="true">
+      <path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.100.4 2.300.6 3.600.6.600 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.600 21 3 13.400 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.300 0 .7-.2 1z" />
+    </svg>
+  );
+}
+
+function WhatsAppIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
+      <path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1-.2.3-.6.800-.8 1-.1.200-.3.200-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.3-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.100-.7.300-.2.300-.9.900-.9 2.100s.9 2.400 1 2.600c.1.200 1.800 2.700 4.300 3.800 1.600.7 2.200.7 3 .6.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.1-1.200-.1-.1-.2-.2-.4-.3z" />
+    </svg>
   );
 }
 
@@ -182,9 +201,7 @@ function ContactPage() {
       />
 
       <style>{`
-        @keyframes bds-tick { to { transform: translateX(-50%); } }
         @keyframes bds-kb { from { transform: scale(1.14); } to { transform: scale(1); } }
-        @keyframes bds-pulse { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
         @keyframes bds-pop { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: none; } }
 
         .bds-gold-bg { background-image: linear-gradient(115deg, #6e470b 0%, #9e6b14 22%, #f5d35e 48%, #c99824 72%, #7d520d 100%); }
@@ -195,6 +212,20 @@ function ContactPage() {
         [data-reveal].in .bds-char { opacity: 1; transform: none; }
         .bds-rv { opacity: 0; translate: 0 34px; transition: opacity 1s cubic-bezier(.16,1,.3,1), translate 1s cubic-bezier(.16,1,.3,1); }
         .bds-rv.in { opacity: 1; translate: 0 0; }
+
+        /* hero: the photo opens once, with a thin golden edge along its slant */
+        .bds-rise { display: inline-block; opacity: 0; transform: translateY(.4em); transition: opacity .9s .45s, transform 1s .45s cubic-bezier(.16,1,.3,1); }
+        [data-reveal].in .bds-rise { opacity: 1; transform: none; }
+        @keyframes bds-hero-img { from { transform: scale(1.12); } to { transform: none; } }
+        .bds-hero-photo img { animation: bds-hero-img 2s cubic-bezier(.16,1,.3,1) both; }
+        .bds-hero-edge { display: none; }
+        @media (min-width: 1024px) {
+          @keyframes bds-hero-open { from { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%); } to { clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%); } }
+          .bds-hero-photo { clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%); animation: bds-hero-open 1.4s cubic-bezier(.77,0,.18,1) both; }
+          @keyframes bds-hero-line { from { opacity: 0; } to { opacity: 1; } }
+          .bds-hero-edge { display: block; position: absolute; inset: 0 0 0 auto; width: 54%; pointer-events: none; animation: bds-hero-line .8s 1.2s both;
+            background: linear-gradient(180deg, #8a5c10, #f3d568 50%, #8f6212); clip-path: polygon(calc(16% - 3px) 0, 16% 0, 0 100%, -3px 100%); margin-right: 0; }
+        }
 
         /* photo panel */
         .bds-slide { transition: opacity 1.4s ease; }
@@ -220,44 +251,43 @@ function ContactPage() {
 
         @media (prefers-reduced-motion: reduce) {
           .bds-char, .bds-rv { opacity: 1 !important; transform: none !important; translate: none !important; transition: none !important; }
-          .bds-slide.on img, .bds-done { animation: none !important; }
+          .bds-slide.on img, .bds-done, .bds-hero-photo, .bds-hero-photo img, .bds-hero-edge { animation: none !important; }
+          .bds-rise { opacity: 1; transform: none; transition: none; }
           .bds-pill, .bds-send { transition: none !important; transform: none !important; }
         }
       `}</style>
 
       <main className="bg-black text-white">
-        {/* ═════ HEADER ═════ */}
-        <section className="relative overflow-hidden px-6 pb-12 pt-32 md:px-12 md:pb-16 md:pt-40">
-          <div className="container mx-auto max-w-7xl">
-            <div data-reveal="" className="flex flex-wrap items-end justify-between gap-8">
-              <div>
-                <p className="mb-5 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.5em] text-[#f5d35e]">
-                  <span className="h-2 w-2 rounded-full bg-[#f5d35e]" style={{ animation: reduced ? 'none' : 'bds-pulse 1.4s infinite' }} />
-                  Season 04 · New Delhi · April · Registrations open
-                </p>
-                <h1 className="text-6xl font-bold uppercase leading-none tracking-tighter md:text-9xl">
+        {/* ═════ HERO: the words on black, a slanted photo running to the edge of the screen ═════ */}
+        <section className="relative overflow-hidden lg:h-[min(100svh,860px)] lg:min-h-[600px]">
+          <div className="relative z-10 flex h-full items-center px-6 pb-12 pt-32 md:px-12 lg:pb-10 lg:pt-28">
+            <div className="container mx-auto max-w-7xl">
+              <div data-reveal="" className="lg:max-w-[46%]">
+                <p className="mb-5 text-sm text-[#f5d35e]">Season 04, New Delhi, April. Registrations are open.</p>
+                <h1 className="text-[clamp(2.8rem,15.5vw,3.75rem)] font-bold uppercase leading-[.95] tracking-tighter md:text-8xl">
                   <Chars text="Contact" start={80} />
-                  <span className="italic text-transparent" style={{ WebkitTextStroke: '1px #e8be48' }}>
-                    <Chars text="." start={420} />
-                  </span>
+                  <br />
+                  <span className="bds-gold-text bds-rise">us</span>
                 </h1>
+                <p className="mt-6 max-w-md text-sm font-light leading-7 text-white/70 md:text-base">
+                  Designers, models, brands and press: fill in the form and our team will get back to you for the New Delhi season.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <a href="#contact-form" className="bds-gold-bg rounded-full px-7 py-3.5 text-sm font-medium text-black transition hover:brightness-110">
+                    Fill in the form
+                  </a>
+                  <a href={`tel:+${PHONES[0].e164}`} className="rounded-full border border-[#c99824]/70 px-7 py-3.5 text-sm font-medium text-[#f5d35e] transition hover:bg-[#c99824]/20">
+                    Call {PHONES[0].display}
+                  </a>
+                </div>
               </div>
-              <p className="bds-rv max-w-sm text-sm font-light leading-7 text-white/65 md:text-base" data-reveal="" style={{ transitionDelay: '400ms' }}>
-                Designers, models, brands and press: fill in the form and our team will get back to you for the New Delhi season.
-              </p>
             </div>
           </div>
-        </section>
-
-        <div className="overflow-hidden border-y border-[#d4af37]/40 py-3 text-[#e8be48]" aria-hidden="true">
-          <div className="flex w-max gap-10 whitespace-nowrap" style={{ animation: reduced ? 'none' : 'bds-tick 32s linear infinite' }}>
-            {[0, 1, 2, 3, 4, 5].map((k) => (
-              <span key={k} className="text-lg font-bold uppercase md:text-xl">
-                {PHONES[0].display} ✦ {PHONES[1].display} ✦ Designer registrations open ✦ Season 04 · New Delhi ✦
-              </span>
-            ))}
+          <div className="bds-hero-photo relative h-[58svh] overflow-hidden lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[54%]">
+            <img src={HERO_PHOTO} alt="Three models in black and gold sarees on the runway" className="h-full w-full object-cover object-[50%_40%]" />
           </div>
-        </div>
+          <span className="bds-hero-edge" aria-hidden="true" />
+        </section>
 
         {/* ═════ PHOTO PANEL + FORM ═════ */}
         <section className="px-4 py-14 md:px-12 md:py-20">
@@ -290,10 +320,10 @@ function ContactPage() {
                       </div>
                       <div className="flex gap-2">
                         <a href={`tel:+${ph.e164}`} aria-label={`Call ${ph.display}`} className="bds-gold-bg flex h-10 w-10 items-center justify-center rounded-full text-black">
-                          ☎
+                          <PhoneIcon />
                         </a>
-                        <a href={`https://wa.me/${ph.e164}`} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${ph.display}`} className="flex h-10 items-center rounded-full border border-[#c99824]/70 px-4 text-xs text-[#f5d35e] hover:bg-[#c99824]/20">
-                          WhatsApp
+                        <a href={`https://wa.me/${ph.e164}`} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${ph.display}`} className="flex h-10 w-10 items-center justify-center rounded-full border border-[#c99824]/70 text-[#f5d35e] transition hover:bg-[#c99824]/20">
+                          <WhatsAppIcon />
                         </a>
                       </div>
                     </li>
@@ -319,7 +349,7 @@ function ContactPage() {
             </aside>
 
             {/* right: the form */}
-            <div data-reveal="" className="bds-rv rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#14110a] via-[#0b0b0b] to-black p-6 md:p-10" style={{ transitionDelay: '150ms' }}>
+            <div id="contact-form" data-reveal="" className="bds-rv scroll-mt-28 rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#14110a] via-[#0b0b0b] to-black p-6 md:p-10" style={{ transitionDelay: '150ms' }}>
               {status === 'sent' ? (
                 <div className="bds-done flex min-h-[520px] flex-col items-start justify-center" role="status">
                   <span className="bds-gold-bg flex h-16 w-16 items-center justify-center rounded-full text-2xl text-black">✓</span>

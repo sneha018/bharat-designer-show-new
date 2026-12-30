@@ -1,117 +1,152 @@
-import React, { useEffect, useState } from "react";
+import React from 'react';
 
-export default function StickyContact() {
-  const whatsappNumber = "91724811136";
-  const callNumber = "91724811146";
-  const emailAddress = "info@bharatdesignershow.com"; // Replace with your email
+/* ═════ One golden button on every page. It opens a small card: WhatsApp, two phone numbers, email ═════
+   Change the numbers and the email here. */
+const WHATSAPP = '917248111136';
+const WHATSAPP_TEXT = 'Hello! I would like to know more about Bharat Designer Show.';
+const EMAIL = 'bharatdesigners26@gmail.com';
 
-  const [progress, setProgress] = useState(0);
+const icons = {
+  WhatsApp: 'M12.012 2c-5.506 0-9.989 4.478-9.989 9.984 0 1.76.459 3.474 1.33 4.982l-1.413 5.161 5.283-1.386a9.948 9.948 0 004.789 1.228h.004c5.505 0 9.988-4.478 9.988-9.984 0-2.668-1.039-5.176-2.927-7.063a9.9 9.9 0 00-7.065-2.922zm5.666 14.195c-.24.674-1.398 1.285-1.936 1.341-.538.057-1.243.255-4.148-.912-3.486-1.401-5.719-4.945-5.892-5.176-.173-.231-1.412-1.88-1.412-3.585 0-1.705.892-2.544 1.21-2.891.317-.347.692-.433.923-.433.231 0 .462.002.663.012.212.01.498-.08.779.593.288.692.98 2.399 1.066 2.572.086.173.144.375.029.606-.115.231-.173.375-.346.577-.173.202-.365.423-.521.568-.173.161-.353.336-.152.682.202.346.897 1.48 1.926 2.397 1.322 1.179 2.438 1.545 2.784 1.718.346.173.548.144.75-.087.202-.231.865-1.01 1.096-1.357.231-.346.462-.288.779-.173.317.115 2.019.952 2.365 1.125.346.173.577.26.663.404.087.144.087.837-.153 1.511z',
+  Call: 'M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z',
+  Email: 'M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm8 7.8L4.300 7.200v2.300l7.700 5.300 7.700-5.300V7.200z',
+};
 
-  useEffect(() => {
-    const onScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
+const rows = [
+  { icon: 'WhatsApp', title: 'WhatsApp', text: 'Chat with our team', href: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(WHATSAPP_TEXT)}`, newTab: true },
+  { icon: 'Call', title: '+91 72481 11136', text: 'Call us', href: 'tel:+917248111136' },
+  { icon: 'Call', title: '+91 72481 11146', text: 'Second number', href: 'tel:+917248111146' },
+  { icon: 'Email', title: 'Email', text: EMAIL, href: `mailto:${EMAIL}` },
+];
+
+function FloatingContact() {
+  const box = React.useRef(null);
+  const main = React.useRef(null);
+  const [open, setOpen] = React.useState(false);
+  const [small, setSmall] = React.useState(false); // the words fold away once the visitor scrolls
+  const [away, setAway] = React.useState(false); // the footer has the same details, so the button leaves
+
+  React.useEffect(() => {
+    let raf = 0;
+    const run = () => {
+      raf = 0;
+      const y = window.scrollY;
+      const footer = document.querySelector('footer');
+      const gone = !!footer && y > 0 && footer.getBoundingClientRect().top < window.innerHeight * 0.6;
+      setSmall(y > 200);
+      setAway(gone);
+      if (gone) setOpen(false);
     };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const ask = () => {
+      if (!raf) raf = requestAnimationFrame(run);
+    };
+    run();
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', ask);
+      window.removeEventListener('resize', ask);
+    };
   }, []);
 
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
-
-  /* Compact on mobile, full size on sm+ screens; tighter vertical gap between tabs. */
-  const tab =
-    "bds-sc-tab group flex items-center overflow-hidden rounded-l-full border border-r-0 border-[#c99824]/70 bg-black text-[#f5d35e] shadow-[0_6px_20px_rgba(0,0,0,.6)] transition-all duration-300 hover:border-[#f5d35e] hover:text-black focus-visible:border-[#f5d35e] focus-visible:text-black focus-visible:outline-none";
-  const label =
-    "max-w-0 whitespace-nowrap pl-0 text-xs sm:text-sm font-bold opacity-0 transition-all duration-300 group-hover:max-w-[110px] group-hover:pl-4 sm:group-hover:pl-5 group-hover:opacity-100 group-focus-visible:max-w-[110px] group-focus-visible:pl-4 sm:group-focus-visible:pl-5 group-focus-visible:opacity-100";
-  const icon = "flex h-9 w-9 sm:h-12 sm:w-12 shrink-0 items-center justify-center";
-
-  const C = 2 * Math.PI * 19; // progress ring circumference
+  /* a click outside, or Esc, closes the card */
+  React.useEffect(() => {
+    if (!open) return undefined;
+    const outside = (e) => {
+      if (!box.current?.contains(e.target)) setOpen(false);
+    };
+    const key = (e) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        main.current?.focus();
+      }
+    };
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('keydown', key);
+    return () => {
+      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('keydown', key);
+    };
+  }, [open]);
 
   return (
-    <div
-      className="fixed right-0 top-[74%] sm:top-[64%] z-50 flex -translate-y-1/2 flex-col items-end gap-1 sm:gap-2"
-      style={{ fontFamily: '"Manrope", Arial, sans-serif' }}
-    >
+    <div ref={box} className={`bct ${open ? 'is-open' : ''} ${small ? 'is-small' : ''} ${away ? 'is-away' : ''}`}>
       <style>{`
-        .bds-sc-gold-bg,
-        .bds-sc-tab:hover,
-        .bds-sc-tab:focus-visible {
-          background-image: linear-gradient(115deg, #6e470b 0%, #9e6b14 22%, #f5d35e 48%, #c99824 72%, #7d520d 100%);
+        .bct { position: fixed; right: 16px; bottom: 16px; z-index: 40; transition: transform .6s cubic-bezier(.16,1,.3,1), opacity .4s, visibility .4s; }
+        .bct.is-away { transform: translateY(90px); opacity: 0; visibility: hidden; }
+
+        /* the button */
+        .bct-main { position: relative; display: flex; align-items: center; justify-content: center; margin-left: auto; height: 54px; min-width: 54px; padding: 0 16px; border: 0; border-radius: 27px; cursor: pointer; color: #000;
+          background: linear-gradient(115deg, #a8741a 0%, #f3d568 50%, #c08c20 100%); box-shadow: 0 8px 26px rgba(0,0,0,.45); transition: filter .3s; }
+        .bct-main:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+        .bct-sign { position: relative; flex: none; width: 22px; height: 22px; }
+        .bct-sign svg { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform .5s cubic-bezier(.16,1,.3,1), opacity .25s; }
+        .bct-x { opacity: 0; transform: rotate(-90deg) scale(.5); }
+        .is-open .bct-x { opacity: 1; transform: none; }
+        .is-open .bct-chat { opacity: 0; transform: rotate(90deg) scale(.5); }
+        .bct-word { overflow: hidden; white-space: nowrap; font-size: 15px; font-weight: 600; max-width: 110px; padding-left: 10px; transition: max-width .6s cubic-bezier(.16,1,.3,1), padding .6s cubic-bezier(.16,1,.3,1), opacity .3s; }
+        .is-small .bct-word, .is-open .bct-word { max-width: 0; padding-left: 0; opacity: 0; }
+
+        /* the card */
+        .bct-card { position: absolute; right: 0; bottom: 68px; width: min(310px, calc(100vw - 32px)); max-height: calc(100svh - 110px); overflow: auto; background: #0b0b0b; color: #fff; border: 1px solid rgba(201,152,36,.7); box-shadow: 0 24px 60px rgba(0,0,0,.6);
+          clip-path: inset(100% 0 0 0); visibility: hidden; transition: clip-path .55s cubic-bezier(.77,0,.18,1), visibility 0s .55s; }
+        .is-open .bct-card { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path .55s cubic-bezier(.77,0,.18,1), visibility 0s; }
+        .bct-head { margin: 0; padding: 20px 20px 16px; font-size: 24px; line-height: 1; text-transform: uppercase; }
+        .bct-head span { background-image: linear-gradient(115deg, #b07c1c 0%, #f3d568 48%, #c59320 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .bct-row { position: relative; display: flex; align-items: center; gap: 14px; padding: 13px 20px; border-top: 1px solid rgba(201,152,36,.4); color: #fff; text-decoration: none; overflow: hidden; }
+        .bct-row:focus-visible { outline: 2px solid #f3d568; outline-offset: -3px; }
+        .bct-row::before { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, #b98320 0%, #f3d568 50%, #c99824 100%); transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.77,0,.18,1); }
+        .bct-row > * { position: relative; transition: color .3s; }
+        .bct-row svg { flex: none; width: 21px; height: 21px; fill: #f3d568; transition: fill .3s; }
+        .bct-row b { display: block; font-size: 15px; font-weight: 500; line-height: 1.3; }
+        .bct-row small { display: block; margin-top: 2px; font-size: 13px; font-weight: 300; line-height: 1.35; color: rgba(255,255,255,.65); overflow-wrap: anywhere; transition: color .3s; }
+        @media (min-width: 768px) {
+          .bct { right: 26px; bottom: 26px; }
+          .bct-main { height: 58px; min-width: 58px; border-radius: 29px; padding: 0 18px; }
+          .bct-card { bottom: 74px; }
         }
+        @media (hover: hover) {
+          .bct-main:hover { filter: brightness(1.1); }
+          .bct-row:hover, .bct-row:hover small { color: #000; }
+          .bct-row:hover::before { transform: none; }
+          .bct-row:hover svg { fill: #000; }
+        }
+        @media (prefers-reduced-motion: reduce) { .bct, .bct *, .bct-row::before { transition: none !important; } }
+        @media print { .bct { display: none; } }
       `}</style>
 
-      {/* WhatsApp */}
-      <a
-        href={`https://wa.me/${whatsappNumber}?text=Hello!%20I%20would%20like%20to%20know%20more%20about%20Bharat%20Designer%20Show.`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={tab}
-        aria-label="Contact us on WhatsApp"
-      >
-        <span className={label}>WhatsApp</span>
-        <span className={icon}>
-          <svg className="h-4 w-4 sm:h-5 sm:w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12.012 2c-5.506 0-9.989 4.478-9.989 9.984 0 1.76.459 3.474 1.33 4.982l-1.413 5.161 5.283-1.386a9.948 9.948 0 004.789 1.228h.004c5.505 0 9.988-4.478 9.988-9.984 0-2.668-1.039-5.176-2.927-7.063a9.9 9.9 0 00-7.065-2.922zm5.666 14.195c-.24.674-1.398 1.285-1.936 1.341-.538.057-1.243.255-4.148-.912-3.486-1.401-5.719-4.945-5.892-5.176-.173-.231-1.412-1.88-1.412-3.585 0-1.705.892-2.544 1.21-2.891.317-.347.692-.433.923-.433.231 0 .462.002.663.012.212.01.498-.08.779.593.288.692.98 2.399 1.066 2.572.086.173.144.375.029.606-.115.231-.173.375-.346.577-.173.202-.365.423-.521.568-.173.161-.353.336-.152.682.202.346.897 1.48 1.926 2.397 1.322 1.179 2.438 1.545 2.784 1.718.346.173.548.144.75-.087.202-.231.865-1.01 1.096-1.357.231-.346.462-.288.779-.173.317.115 2.019.952 2.365 1.125.346.173.577.26.663.404.087.144.087.837-.153 1.511z" />
-          </svg>
-        </span>
-      </a>
+      <div id="bct-card" className="bct-card" aria-hidden={!open}>
+        <p className="bct-head bds-d">
+          Talk <span>to us</span>
+        </p>
+        {rows.map((r) => (
+          <a key={r.title} href={r.href} target={r.newTab ? '_blank' : undefined} rel={r.newTab ? 'noopener noreferrer' : undefined} className="bct-row" onClick={() => setOpen(false)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d={icons[r.icon]} />
+            </svg>
+            <span>
+              <b>{r.title}</b>
+              <small>{r.text}</small>
+            </span>
+          </a>
+        ))}
+      </div>
 
-      {/* Call */}
-      <a href={`tel:+${callNumber}`} className={tab} aria-label="Call us">
-        <span className={label}>Call us</span>
-        <span className={icon}>
-          <svg className="h-4 w-4 sm:h-5 sm:w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+      <button ref={main} type="button" className="bct-main" aria-expanded={open} aria-controls="bct-card" aria-label={open ? 'Close contact options' : 'Talk to us'} onClick={() => setOpen((v) => !v)}>
+        <span className="bct-sign" aria-hidden="true">
+          <svg className="bct-chat" viewBox="0 0 24 24" fill="none" stroke="#000" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.55L3 21l1.95-5.6A8.5 8.5 0 1 1 21 11.5z" />
+            <path d="M8.500 11.5h.01M12.500 11.5h.01M16.500 11.5h.01" />
+          </svg>
+          <svg className="bct-x" viewBox="0 0 24 24" fill="none" stroke="#000" strokeWidth="2.2" strokeLinecap="round">
+            <path d="M5 5l14 14M19 5L5 19" />
           </svg>
         </span>
-      </a>
-
-      {/* Email */}
-      <a href={`mailto:${emailAddress}`} className={tab} aria-label="Email us">
-        <span className={label}>Email us</span>
-        <span className={icon}>
-          <svg className="h-4 w-4 sm:h-5 sm:w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
-          </svg>
-        </span>
-      </a>
-
-      {/* Back to top, with a ring that fills as you scroll */}
-      <button
-        type="button"
-        onClick={scrollToTop}
-        aria-label="Scroll to top"
-        className="bds-sc-gold-bg group flex items-center overflow-hidden rounded-l-full border border-r-0 border-[#f5d35e] text-black shadow-[0_6px_20px_rgba(0,0,0,.6)] transition-all duration-300 hover:brightness-110 focus-visible:brightness-110 focus-visible:outline-none"
-      >
-        <span className={label}>Top</span>
-        <span className="relative flex h-9 w-9 sm:h-12 sm:w-12 shrink-0 items-center justify-center">
-          <svg className="absolute inset-0 h-9 w-9 sm:h-12 sm:w-12 -rotate-90" viewBox="0 0 48 48" aria-hidden="true">
-            <circle cx="24" cy="24" r="19" fill="none" stroke="rgba(0,0,0,.18)" strokeWidth="2.5" />
-            <circle
-              cx="24"
-              cy="24"
-              r="19"
-              fill="none"
-              stroke="#000"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeDasharray={C}
-              strokeDashoffset={C * (1 - progress)}
-            />
-          </svg>
-          <svg
-            className="relative h-4 w-4 sm:h-5 sm:w-5 transition-transform duration-300 group-hover:-translate-y-0.5"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            aria-hidden="true"
-          >
-            <path d="M12 19V5m-7 7 7-7 7 7" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </span>
+        <span className="bct-word" aria-hidden="true">Talk to us</span>
       </button>
     </div>
   );
 }
+
+export default FloatingContact;

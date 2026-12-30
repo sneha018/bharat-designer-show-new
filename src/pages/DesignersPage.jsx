@@ -1,7 +1,7 @@
 import React from 'react';
 import Meta from '../components/Meta.jsx';
 
-const HERO = '/hero/sbb1.JPG'; // the wide photo at the top: any wide photo from the public folder
+const HERO = '/film/film3.JPG'; // the wide photo at the top: any wide photo from the public folder
 
 /* ═══════════════════════════════ DESIGNERS ═══════════════════════════════
    `file` is the photo in public/designers, `name` is what shows on the page.
@@ -11,15 +11,15 @@ const HERO = '/hero/sbb1.JPG'; // the wide photo at the top: any wide photo from
      zoom: 1.6         (brings this person closer) */
 const designers = [
   { name: 'AAFT', file: 'aaft.JPG' },
-  { name: 'Ashfaq Ahmed', file: 'ashfaq ahmed.JPG' },
+  { name: 'Ashfaque Ahmad', file: 'ashfaq ahmed.JPG' },
   { name: 'Aslam Khan', file: 'aslam khan.JPG' },
   { name: 'Bharti Mittal', file: 'bharti mittal.JPG' },
-  { name: 'Daga, Label Gravit', file: 'daga label gravit.JPG' },
-  { name: 'Harshitha', file: 'harshitha.JPG' },
+  { name: 'Daga Label, Garvit Arora', file: 'daga label gravit.JPG' },
+  { name: 'Harshita Dhanawat', file: 'harshitha.JPG' },
   { name: 'Karma Code', file: 'karma code.JPG' },
   { name: 'Khazani', file: 'khazani.JPG' },
   { name: 'Manisha Soni', file: 'manisha soni.JPG' },
-  { name: 'Nithin Singh', file: 'nithin singh.JPG' },
+  { name: 'Nitin Singh', file: 'nithin singh.JPG' },
   { name: 'Pallavi Jaipur', file: 'pallavi jaipur.JPG' },
   { name: 'Rajdeep Ranawat', file: 'rajdeep ranawat.JPG' },
   { name: 'Ramesh Dembla', file: 'ramesh dembla.JPG' },
@@ -45,7 +45,7 @@ function DesignersPage() {
       <main className="min-h-screen bg-black pb-20 text-white md:pb-28">
         {/* ═════ HERO: one bright photo edge to edge, the title in a black tab that opens into the page ═════ */}
         <section className="relative pt-[72px] md:pt-0">
-          <img src={HERO} alt="Eight models in white and blue on the Bharat Designer Show runway" className="aspect-[3/2] w-full object-cover object-[50%_22%] md:aspect-auto md:h-[78svh] md:min-h-[440px]" />
+          <img src={HERO} alt="Seven models in yellow and gold on the Bharat Designer Show runway" className="aspect-[3/2] w-full object-cover object-[50%_15%] md:aspect-auto md:h-[78svh] md:min-h-[440px]" />
           <div className="relative mx-auto -mt-9 w-fit bg-black px-7 pt-5 text-center md:-mt-[4.6rem] md:px-16 md:pt-8">
             <h1 className="whitespace-nowrap text-[2.5rem] font-bold leading-none tracking-tight md:text-7xl">
               Our <span className="text-[#f5d35e]">Designers</span>

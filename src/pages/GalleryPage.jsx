@@ -7,6 +7,9 @@ import Meta from '../components/Meta.jsx';
    gal66.JPG and so on, then change this one number to the last one. */
 const LAST_PHOTO = 64;
 
+/* to show another photo in place of one: its number, then the photo to show instead */
+const SWAP = { 6: '/hero/sbb3.JPG' };
+
 /* the photos that drift across the banner (any numbers from the list above) */
 const BANNER = [1, 7, 14, 21, 28, 35, 42, 49, 56, 63];
 
@@ -26,13 +29,13 @@ function Photo({ n, onShape, onMissing, className = '', ...rest }) {
   return (
     <img
       {...rest}
-      src={`/gallery/gal${n}.${ENDINGS[e]}`}
+      src={SWAP[n] || `/gallery/gal${n}.${ENDINGS[e]}`}
       draggable="false"
       onLoad={(ev) => {
         setReady(true);
         onShape?.(n, ev.currentTarget.naturalWidth / ev.currentTarget.naturalHeight);
       }}
-      onError={() => (e < ENDINGS.length - 1 ? setE(e + 1) : onMissing?.(n))}
+      onError={() => (!SWAP[n] && e < ENDINGS.length - 1 ? setE(e + 1) : onMissing?.(n))}
       className={`${className} ${ready ? 'opacity-100' : 'opacity-0'}`}
     />
   );

@@ -13,14 +13,14 @@ const HERO = [
    focus : the part of the photo to keep in view (left-right, up-down). A smaller second number shows more of the top.
    To add a model, copy one line and change it. */
 const models = [
-    { name: 'Iris', file: 'Iris.jpeg', focus: '50% 15%' },
-  { name: 'Anchal Tomar', file: 'Anchal Tomar.jpeg', focus: '50% 15%' },
-  { name: 'Greta Choudhary', file: 'Greta Choudhary.webp', focus: '50% 15%' },
+  { name: 'Iris', file: 'Iris.jpeg', focus: '50% 15%' },
+  { name: 'Anchal', file: 'Anchal Tomar.jpeg', focus: '50% 15%' },
+  { name: 'Greta', file: 'Greta Choudhary.webp', focus: '50% 15%' },
   { name: 'Kavya Ahir', file: 'Kavya Ahir.jpeg', focus: '50% 15%' },
   { name: 'Mamta', file: 'Mamta.PNG', focus: '50% 15%' },
-  { name: 'Nupur Roy', file: 'Nupur Roy.jpeg', focus: '50% 15%' },
-  { name: 'Sanngeeta', file: 'Sanngeeta.jpeg', focus: '50% 15%' },
-  { name: 'Yashika Sharma', file: 'Yashika sharma.jpeg', focus: '50% 15%' },
+  { name: 'Nupur', file: 'Nupur Roy.jpeg', focus: '50% 15%' },
+  { name: 'Sangeeta', file: 'Sanngeeta.jpeg', focus: '50% 15%' },
+  { name: 'Yashika', file: 'Yashika sharma.jpeg', focus: '50% 15%' },
 ];
 
 const wrap = 'mx-auto max-w-[1480px] px-4 md:px-10';
