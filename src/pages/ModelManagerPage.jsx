@@ -1,132 +1,85 @@
-import React from "react";
-import Meta from "../components/Meta.jsx";
+import React from 'react';
+import Meta from '../components/Meta.jsx';
 
-const managers = [
-  {
-    number: "01",
-    name: "Manager Name",
-    role: "Model Relations",
-    description:
-      "Supporting models through casting, preparation, and show day.",
-    image: "/images/model-managers/manager-1.jpg",
-  },
-  {
-    number: "02",
-    name: "Manager Name",
-    role: "Casting Coordination",
-    description:
-      "Connecting models and designers while keeping casting organized.",
-    image: "/images/model-managers/manager-2.jpg",
-  },
-  {
-    number: "03",
-    name: "Manager Name",
-    role: "Backstage Management",
-    description:
-      "Coordinating backstage preparation and keeping the show on schedule.",
-    image: "/images/model-managers/manager-3.jpg",
-  },
+const HERO = '/gallery/gal27.JPG'; // the wide photo at the top: any wide photo from the public folder
+const MODEL_FORM = '/contact?role=model'; // opens the contact form with "Model" already chosen
+
+/* ═══════════════════════════════ THE MODEL MANAGERS ═══════════════════════════════
+   Put the photos in public/showdirecrors and add one line for each person, for example:
+     { name: 'Full Name', image: '/showdirecrors/photo.jpeg' },
+   The photo boxes stay hidden until there is at least one person here.
+   If a face is cut, add focus: '50% 10%' (a smaller second number shows more of the top). */
+const managers = [];
+
+/* what the team does, in the order it happens */
+const work = [
+  { title: 'Casting', text: 'Matching models with the designers they will walk for.' },
+  { title: 'Fittings', text: 'Every look tried, checked and ready before the show.' },
+  { title: 'Show day', text: 'Call times, line-up and the right walk at the right moment.' },
 ];
 
-export default function ModelManagerPage() {
+function ModelManagerPage() {
   return (
     <>
-      <Meta
-        title="Model Managers | Bharat Designer Show"
-        description="Meet the team coordinating models and backstage preparation at Bharat Designer Show."
-      />
+      <Meta title="Model Managers | Bharat Designer Show" description="The team that looks after the models of Bharat Designer Show, from casting to the runway." />
 
-      <main className="min-h-screen bg-[#080808] text-white">
-        <section className="px-5 pb-14 pt-28 sm:px-10 md:px-16 md:pb-20">
-          <div className="mx-auto max-w-7xl">
-            <p className="mb-8 text-[10px] uppercase tracking-[0.4em] text-[#D4AF37]">
-              Bharat Designer Show <span className="text-white/40">/</span> Our
-              team
-            </p>
+      <style>{`
+        .mm-gold-bg { background-image: linear-gradient(115deg, #8a5c10 0%, #b98320 22%, #f3d568 50%, #c99824 76%, #8f6212 100%); }
+        .mm-card img { transition: scale .8s cubic-bezier(.16,1,.3,1); }
+        .mm-card:hover img { scale: 1.04; }
+        .mm-name::after { content: ''; display: block; width: 28px; height: 2px; margin-top: 12px; background: #f5d35e; transition: width .5s cubic-bezier(.16,1,.3,1); }
+        .mm-card:hover .mm-name::after { width: 84px; }
+        @media (prefers-reduced-motion: reduce) { .mm-card img, .mm-name::after { transition: none; } .mm-card:hover img { scale: 1; } }
+      `}</style>
 
-            <div className="grid gap-8 border-b border-white/15 pb-10 md:grid-cols-[1.2fr_0.8fr] md:items-end md:pb-14">
-              <h1 className="text-5xl font-semibold uppercase leading-[0.9] tracking-tight sm:text-7xl md:text-8xl">
-                The people
-                <br />
-                <span className="font-light italic text-[#D4AF37]">
-                  behind the walk
-                </span>
-              </h1>
-              <p className="max-w-sm text-sm leading-7 text-white/55 md:justify-self-end">
-                Meet the team guiding models from the first fitting to the
-                final moment on the runway.
-              </p>
-            </div>
-
-            <div className="mt-5 flex items-center justify-between text-[10px] uppercase tracking-[0.25em] text-white/45">
-              <span>Model management</span>
-              <span>01 — 03</span>
-            </div>
+      <main className="bg-black pb-16 text-white md:pb-24">
+        {/* ═════ HERO: one photo edge to edge, the title in a black corner that opens into the page ═════ */}
+        <section className="relative pt-[72px] md:pt-0">
+          <img src={HERO} alt="Four models in navy floral outfits walking on the Bharat Designer Show runway" className="aspect-[3/2] w-full bg-[#111] object-cover object-[50%_15%] md:aspect-auto md:h-[80svh] md:min-h-[460px]" />
+          <div className="relative -mt-12 w-fit bg-black pl-5 pr-7 pt-6 md:-mt-[7.5rem] md:pl-10 md:pr-14 md:pt-9">
+            <h1 className="text-[2.7rem] font-bold leading-[0.95] tracking-tighter md:text-7xl">
+              Model
+              <br />
+              <span className="text-[#f5d35e]">Managers</span>
+            </h1>
           </div>
         </section>
 
-        <section className="px-5 pb-16 sm:px-10 md:px-16 md:pb-24">
-          <div className="mx-auto max-w-7xl">
-            {managers.map((manager) => (
-              <article
-                key={manager.number}
-                className="group grid gap-5 border-b border-white/15 py-7 sm:grid-cols-[60px_1fr_1.1fr] sm:items-center sm:gap-8 sm:py-9"
-              >
-                <span className="text-xs tracking-[0.2em] text-[#D4AF37]">
-                  {manager.number}
-                </span>
+        <div className="mx-auto max-w-[1400px] px-5 md:px-10">
+          <div className="mt-7 flex flex-col gap-7 md:mt-10 lg:flex-row lg:items-end lg:justify-between">
+            <p className="max-w-xl text-lg leading-relaxed text-white/85 md:text-xl">They look after every model, from the first casting call to the last step on the runway.</p>
+            <a href={MODEL_FORM} className="mm-gold-bg self-start rounded-full px-8 py-3.5 text-sm font-medium text-black transition hover:brightness-110 lg:self-auto">
+              Join as a model
+            </a>
+          </div>
 
-                <div className="grid grid-cols-[100px_1fr] items-center gap-4 sm:grid-cols-1">
-                  <div className="aspect-square overflow-hidden bg-zinc-900 sm:aspect-[4/3]">
-                    <img
-                      src={manager.image}
-                      alt={manager.name}
-                      loading="lazy"
-                      className="h-full w-full object-cover grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0"
-                    />
+          {/* ═════ THE PEOPLE: boxes of exactly the same size ═════ */}
+          {managers.length ? (
+            <ul className="mt-12 grid grid-cols-2 gap-x-3 gap-y-9 md:mt-16 md:gap-x-7 lg:grid-cols-3">
+              {managers.map((m) => (
+                <li key={m.name} className="mm-card">
+                  <div className="aspect-[4/5] overflow-hidden bg-[#111]">
+                    <img src={encodeURI(m.image)} alt={`${m.name}, model manager`} loading="lazy" className="h-full w-full object-cover" style={{ objectPosition: m.focus || '50% 15%' }} />
                   </div>
+                  <h2 className="mm-name mt-4 text-xl font-bold leading-tight tracking-tight md:mt-5 md:text-3xl">{m.name}</h2>
+                </li>
+              ))}
+            </ul>
+          ) : null}
 
-                  <div className="sm:mt-5">
-                    <p className="text-[9px] uppercase tracking-[0.25em] text-[#D4AF37]">
-                      {manager.role}
-                    </p>
-                    <h2 className="mt-2 text-lg font-medium uppercase sm:text-2xl">
-                      {manager.name}
-                    </h2>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between gap-5 sm:pl-6">
-                  <p className="max-w-sm text-sm leading-6 text-white/50">
-                    {manager.description}
-                  </p>
-                  <span
-                    aria-hidden="true"
-                    className="hidden text-xl text-[#D4AF37] transition-transform group-hover:translate-x-1 sm:block"
-                  >
-                    ↗
-                  </span>
-                </div>
-              </article>
+          {/* ═════ THEIR WORK ═════ */}
+          <ul className="mt-12 grid border-t border-[#c99824]/60 md:mt-16 md:grid-cols-3">
+            {work.map((w, i) => (
+              <li key={w.title} className={`border-b border-white/15 py-7 md:border-b-0 md:py-10 md:pr-8 ${i ? 'md:border-l md:pl-8 lg:pl-12' : ''}`}>
+                <h2 className="text-2xl font-bold tracking-tight md:text-3xl">{w.title}</h2>
+                <p className="mt-2.5 max-w-xs text-sm font-light leading-7 text-white/75 md:mt-3 md:text-base">{w.text}</p>
+              </li>
             ))}
-          </div>
-        </section>
-
-        <section className="border-t border-white/10 bg-[#0d0d0d] px-5 py-14 text-center sm:px-10 md:px-16">
-          <p className="text-[10px] uppercase tracking-[0.35em] text-[#D4AF37]">
-            Model enquiries
-          </p>
-          <h2 className="mt-3 text-2xl font-medium uppercase sm:text-3xl">
-            Let’s make the next show happen
-          </h2>
-          <a
-            href="/contact"
-            className="mt-6 inline-flex border border-[#D4AF37] px-7 py-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D4AF37] transition hover:bg-[#D4AF37] hover:text-black"
-          >
-            Contact the team <span className="ml-3" aria-hidden="true">↗</span>
-          </a>
-        </section>
+          </ul>
+        </div>
       </main>
     </>
   );
 }
+
+export default ModelManagerPage;

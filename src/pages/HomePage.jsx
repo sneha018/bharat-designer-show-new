@@ -181,7 +181,7 @@ const testimonials = [
 ];
 
 const partners = [
-  { name: 'Dreamz Production House', role: 'Organiser', logo: '/logo/dreamz-logo.png.webp' },
+  { name: 'Dreamz Production House', role: 'Organiser', logo: '/logo/dreamz-production-house.png' },
 ];
 /* the curved wall of looks after the seasons: 12 tall photos from public/hero */
 const wallLooks = ['sb8', 'sc1', 's3r1', 's36', 'sbb4', 's3r2', 's32', 's3r6', 's33', 's40', 's34', 's35'].map((n) => `/hero/${n}.JPG`);
@@ -197,7 +197,7 @@ const press = [
 
 const dreamzWork = ['Fashion shows', 'Beauty pageants', 'Movies', 'Web series', 'Ad films', 'Casting', 'Dubai Beauty School'];
 /* the official logo, in public/logo */
-const DREAMZ_LOGO = '/logo/dreamz-logo.png.webp';
+const DREAMZ_LOGO = '/logo/dreamz-production-house.png';
 
 
 const faqs = [
@@ -1631,7 +1631,7 @@ function HomePage() {
                 <img src="/hero/sb10.JPG" alt="Designers and models on the Bharat Designer Show stage" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[50%_60%] transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]" />
               </div>
               <div className="flex flex-col justify-between gap-8">
-                <img src={DREAMZ_LOGO} alt="Dreamz Production House" loading="lazy" className="h-auto w-full max-w-[520px]" />
+                <img src={DREAMZ_LOGO} alt="Dreamz Production House" loading="lazy" className="h-44 w-auto self-start object-contain md:h-52" />
                 <ul className="border-t border-[#c99824]/50" aria-label="What Dreamz Production House does">
                   {dreamzWork.map((w) => (
                     <li key={w} className="bds-d group/row relative overflow-hidden border-b border-white/15 text-lg md:text-xl">
@@ -1674,7 +1674,7 @@ function HomePage() {
                   <span className="bds-brand-shine pointer-events-none absolute inset-0" aria-hidden="true" />
                   <div className="relative flex items-center justify-between gap-4">
                     {p.logo ? (
-                      <img src={p.logo} alt={`${p.name} logo`} className="h-auto w-[min(17rem,62%)] object-contain" />
+                      <img src={p.logo} alt={`${p.name} logo`} className="h-32 w-auto object-contain md:h-36" />
                     ) : (
                       <span className="bds-gold-bg bds-d flex h-16 w-16 items-center justify-center rounded-full text-2xl text-black transition duration-700 group-hover:rotate-[360deg]">
                         {initials(p.name)}

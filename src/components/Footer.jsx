@@ -105,6 +105,8 @@ function Footer() {
         .bfm-social::before { content: ''; position: absolute; inset: -1px; background: linear-gradient(115deg, #b98320, #f3d568 50%, #c99824); transform: translateY(102%); transition: transform .45s cubic-bezier(.16,1,.3,1); }
         .bfm-social:hover, .bfm-social:focus-visible { color: #000; }
         .bfm-social:hover::before, .bfm-social:focus-visible::before { transform: none; }
+        .bfm-dreamz { aspect-ratio: 451 / 128; clip-path: polygon(0 0, 100% 0, 100% 55%, 94.6% 65%, 94.6% 100%, 0 100%); }
+        .bfm-dreamz img { position: absolute; left: -68.96%; top: -61.7%; width: 226.16%; max-width: none; height: auto; }
         /* the big golden name: a soft light passes over it */
         .bfm-letters { background-image: linear-gradient(105deg, #a87518 0%, #d9ab3c 22%, #c08a22 38%, #fff0b8 50%, #c08a22 62%, #d9ab3c 78%, #a87518 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: bfm-light 9s ease-in-out infinite; }
         @keyframes bfm-light { 0%, 25% { background-position: 100% 0; } 75%, 100% { background-position: 0% 0; } }
@@ -186,7 +188,10 @@ function Footer() {
           <div className="flex flex-col items-center gap-3 md:flex-row md:items-center md:gap-8">
             <p className="text-sm font-light text-white/70">Organised by</p>
             <a href={DREAMZ_SITE} target="_blank" rel="noopener noreferrer" aria-label="Dreamz Production House website" className="transition hover:brightness-110">
-              <img src={DREAMZ_LOGO} alt="Dreamz Production House" className="h-auto w-[250px] max-w-full md:w-[340px]" loading="lazy" />
+              {/* only the logo itself: the people on both sides of the file are left out */}
+              <span className="bfm-dreamz relative block w-[210px] overflow-hidden md:w-[260px]">
+                <img src={DREAMZ_LOGO} alt="Dreamz Production House" loading="lazy" />
+              </span>
             </a>
           </div>
           <Social list={dreamzSocials} of="Dreamz Production House" />

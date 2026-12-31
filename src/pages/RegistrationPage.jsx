@@ -24,7 +24,7 @@ const productTypes = [
 ];
 
 const seasons = [
-  { value: 'Season 4 · Mumbai · April', title: 'Season 04', note: 'Mumbai · April', open: true },
+  { value: 'Season 4 · New Delhi · April', title: 'Season 04', note: 'New Delhi · April', open: true },
 ];
 
 const steps = [
@@ -47,9 +47,9 @@ function Field({ label, name, required, type = 'text', placeholder, textarea, sp
   const Tag = textarea ? 'textarea' : 'input';
   return (
     <label className={`drg-field block ${span ? 'sm:col-span-2' : ''}`}>
-      <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55">
+      <span className="text-sm font-semibold text-black">
         {label}
-        {required ? <span className="text-[#f5d35e]"> *</span> : null}
+        {required ? <span className="text-[#8f6212]"> *</span> : null}
       </span>
       <Tag
         name={name}
@@ -59,29 +59,25 @@ function Field({ label, name, required, type = 'text', placeholder, textarea, sp
         autoComplete={autoComplete}
         inputMode={inputMode}
         rows={textarea ? 4 : undefined}
-        className={`drg-input mt-2 w-full rounded-xl border border-white/12 bg-white/[0.03] px-4 py-3.5 text-[15px] text-white placeholder:text-white/25 ${textarea ? 'min-h-28 resize-y' : ''}`}
+        className={`drg-input mt-2 block w-full rounded-xl border px-4 py-3.5 text-base text-black placeholder:text-black/50 ${textarea ? 'min-h-28 resize-y' : ''}`}
       />
-      <span className="drg-bar bds-gold-bg block h-px" aria-hidden="true" />
     </label>
   );
 }
 
 function SectionCard({ id, no, title, hint, children }) {
   return (
-    <section id={id} data-drg-step className="drg-card drg-rise scroll-mt-28 rounded-[28px] border border-white/10 bg-gradient-to-br from-[#120f0a] to-[#080706] p-5 sm:p-8" aria-labelledby={`${id}-t`}>
-      <header className="mb-7 flex items-end justify-between gap-4 border-b border-white/10 pb-5">
+    <section id={id} data-drg-step className="drg-card drg-rise scroll-mt-28 overflow-hidden rounded-[28px] bg-[#fbf6e9] text-black" aria-labelledby={`${id}-t`}>
+      <header className="drg-gold flex items-end justify-between gap-4 px-5 py-6 sm:px-8">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-[#f5d35e]">Step {no}</p>
+          <p className="text-sm font-semibold">Step {Number(no)}</p>
           <h2 id={`${id}-t`} className="bds-d mt-2 text-3xl uppercase leading-none sm:text-4xl">
             {title}
           </h2>
         </div>
-        {hint ? <p className="hidden max-w-[14rem] text-right text-xs leading-5 text-white/40 sm:block">{hint}</p> : null}
-        <span className="bds-d text-5xl leading-none text-white/[0.06] sm:hidden" aria-hidden="true">
-          {no}
-        </span>
+        {hint ? <p className="hidden max-w-[14rem] text-right text-sm leading-5 text-black/80 sm:block">{hint}</p> : null}
       </header>
-      {children}
+      <div className="p-5 sm:p-8">{children}</div>
     </section>
   );
 }
@@ -99,9 +95,9 @@ function Dropzone({ label, name, required, multiple, files, error, onFiles, help
 
   return (
     <div>
-      <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55">
+      <p className="text-sm font-semibold text-black">
         {label}
-        {required ? <span className="text-[#f5d35e]"> *</span> : null}
+        {required ? <span className="text-[#8f6212]"> *</span> : null}
       </p>
       <label
         onDragOver={(e) => {
@@ -118,7 +114,7 @@ function Dropzone({ label, name, required, multiple, files, error, onFiles, help
           }
         }}
         className={`drg-drop group relative mt-2 flex min-h-[170px] cursor-pointer flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border border-dashed px-5 py-6 text-center transition ${
-          over ? 'border-[#f5d35e] bg-[#f5d35e]/[0.07]' : error ? 'border-red-400/70 bg-red-500/[0.04]' : 'border-white/20 bg-white/[0.02] hover:border-[#f5d35e]/70'
+          over ? 'border-[#8f6212] bg-[#f7e7b0]' : error ? 'border-[#b3261e] bg-white' : 'border-[#a97a1c] bg-white hover:bg-[#fff9e6]'
         }`}
       >
         <input
@@ -141,25 +137,25 @@ function Dropzone({ label, name, required, multiple, files, error, onFiles, help
             ))}
           </div>
         ) : (
-          <span className="drg-icon flex h-12 w-12 items-center justify-center rounded-full border border-[#d4af37]/50 text-xl text-[#f5d35e] transition group-hover:-translate-y-1 group-hover:bg-[#f5d35e] group-hover:text-black" aria-hidden="true">
+          <span className="drg-icon flex h-12 w-12 items-center justify-center rounded-full bg-black text-xl text-[#f5d35e] transition group-hover:-translate-y-1" aria-hidden="true">
             ↑
           </span>
         )}
-        <span className="text-sm text-white/80">
+        <span className="text-sm text-black">
           {previews.length ? (
             <>
-              {previews.length} {previews.length === 1 ? 'image' : 'images'} selected · <span className="text-[#f5d35e] underline underline-offset-4">change</span>
+              {previews.length} {previews.length === 1 ? 'image' : 'images'} selected · <span className="font-semibold text-[#8f6212] underline underline-offset-4">change</span>
             </>
           ) : (
             <>
-              Drop {multiple ? 'images' : 'an image'} here or <span className="text-[#f5d35e] underline underline-offset-4">browse</span>
+              Drop {multiple ? 'images' : 'an image'} here or <span className="font-semibold text-[#8f6212] underline underline-offset-4">browse</span>
             </>
           )}
         </span>
-        <span className="text-xs text-white/40">{help}</span>
+        <span className="text-xs text-black/70">{help}</span>
       </label>
       {error ? (
-        <p className="mt-2 text-xs text-red-300" role="alert">
+        <p className="mt-2 text-sm text-[#b3261e]" role="alert">
           {error}
         </p>
       ) : null}
@@ -352,14 +348,14 @@ export default function DesignerRegistrationPage() {
 
   return (
     <>
-      <Meta title="Designer Registration | Bharat Designer Show" description="Register your fashion brand and collection for Bharat Designer Show Season 04 in Mumbai." />
+      <Meta title="Designer Registration | Bharat Designer Show" description="Register your fashion brand and collection for Bharat Designer Show Season 04 in New Delhi." />
 
       <style>{`
         html, body, .page-wrapper { overflow-x: clip !important; }
         .page-transition-wrapper { overflow: clip !important; }
         @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap');
         .drg { font-family: "Manrope", Arial, sans-serif; }
-        .bds-d { font-family: "Cormorant Garamond", Georgia, serif; }
+        .drg .bds-d { font-family: "Cormorant Garamond", Georgia, serif; }
         .bds-gold-bg { background-image: linear-gradient(115deg, #6e470b 0%, #9e6b14 22%, #f5d35e 48%, #c99824 72%, #7d520d 100%); }
         .bds-gold-text { background-image: linear-gradient(115deg, #9c6a13 0%, #f7dc72 48%, #c59320 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
@@ -380,18 +376,16 @@ export default function DesignerRegistrationPage() {
         .drg-rise { opacity: 0; transform: translateY(40px); transition: opacity .9s ease, transform 1.1s cubic-bezier(.16,1,.3,1); }
         .drg-rise.in { opacity: 1; transform: none; }
 
-        /* inputs: a gold line draws under the field in focus */
-        .drg-input { outline: none; transition: border-color .3s, background-color .3s; }
-        .drg-input:hover { border-color: rgba(255,255,255,.25); }
-        .drg-input:focus { border-color: rgba(245,211,94,.7); background-color: rgba(245,211,94,.04); }
-        .drg-input:user-invalid { border-color: rgba(248,113,113,.7); }
-        .drg-bar { transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.16,1,.3,1); margin: -1px 14px 0; }
-        .drg-field:focus-within .drg-bar { transform: scaleX(1); }
-        select.drg-input option { background: #111; }
+        /* the form: white boxes on warm ivory, a golden line around the box you are typing in */
+        .drg-gold { background-image: linear-gradient(115deg, #b98320 0%, #e3b94a 28%, #f7dd7c 52%, #e0b33f 76%, #b98320 100%); }
+        .drg-input { outline: none; background-color: #fff; border-color: #cdb98a; transition: border-color .25s, box-shadow .25s; }
+        .drg-input:hover { border-color: #a97a1c; }
+        .drg-input:user-invalid { border-color: #b3261e; }
+        .drg-input:focus { border-color: #a97a1c; box-shadow: 0 0 0 3px rgba(227,185,74,.4); }
 
         /* product type pills */
         .drg-pill { transition: background-color .3s, border-color .3s, color .3s, transform .35s cubic-bezier(.16,1,.3,1); }
-        .drg-pill:hover { transform: translateY(-2px); border-color: rgba(245,211,94,.6); }
+        .drg-pill:hover { transform: translateY(-2px); border-color: #8f6212; }
         .drg-pill .tick { transform: scale(0); transition: transform .35s cubic-bezier(.16,1,.3,1); }
         .drg-pill.on .tick { transform: scale(1); }
 
@@ -409,7 +403,7 @@ export default function DesignerRegistrationPage() {
         @media (prefers-reduced-motion: reduce) {
           .drg-word > span, .drg-fade, .drg-ken, .drg-open, .drg-thumb { animation: none !important; opacity: 1 !important; transform: none !important; clip-path: none !important; }
           .drg-rise { opacity: 1; transform: none; transition: none; }
-          .drg-bar, .drg-pill, .drg-pill .tick, .drg-cta { transition: none !important; }
+          .drg-pill, .drg-pill .tick, .drg-cta { transition: none !important; }
         }
       `}</style>
 
@@ -472,7 +466,7 @@ export default function DesignerRegistrationPage() {
                       <span className="h-2 w-2 rounded-full bg-[#f5d35e]" style={{ animation: 'drg-pulse 1.4s infinite' }} />
                       Registrations open
                     </p>
-                    <p className="bds-d mt-2 text-3xl uppercase leading-none">Season 04 · Mumbai</p>
+                    <p className="bds-d mt-2 text-3xl uppercase leading-none">Season 04 · New Delhi</p>
                     <p className="mt-1 text-xs text-white/60">April · Dates announced on Instagram</p>
                   </div>
                 </div>
@@ -483,11 +477,11 @@ export default function DesignerRegistrationPage() {
         </section>
 
         {/* ═════ FORM ═════ */}
-        <section className="relative border-t border-white/10 bg-[#070605] px-4 py-12 sm:px-5 md:px-10 md:py-20">
-          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[280px_1fr] lg:gap-14">
+        <section className="relative border-t border-white/10 bg-black px-4 py-12 sm:px-5 md:px-10 md:py-20">
+          <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-14">
             {/* progress: a sticky rail on desktop, a bar on mobile */}
             <aside className="sticky top-16 z-20 self-start lg:top-28">
-              <div className="-mx-4 border-b border-white/10 bg-[#070605]/90 px-4 py-3 backdrop-blur-md sm:-mx-5 sm:px-5 lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+              <div className="-mx-4 border-b border-white/10 bg-black/95 px-4 py-3 backdrop-blur-md sm:-mx-5 sm:px-5 lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
                 <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.3em] text-white/50">
                   <span>Your application</span>
                   <span className="text-[#f5d35e]">{progress}%</span>
@@ -500,7 +494,7 @@ export default function DesignerRegistrationPage() {
                     const on = active === s.id;
                     const ok = done[s.id];
                     return (
-                      <li key={s.id} className="flex-1">
+                      <li key={s.id} className="min-w-0 flex-1">
                         <button
                           type="button"
                           onClick={() => jumpTo(s.id)}
@@ -557,7 +551,7 @@ export default function DesignerRegistrationPage() {
                 </div>
               ) : (
                 <form ref={formRef} onSubmit={handleSubmit} onInput={checkSteps} noValidate className="space-y-6 md:space-y-8">
-                  <p className="text-xs text-white/45">
+                  <p className="text-sm text-white/75">
                     Fields marked with <span className="text-[#f5d35e]">*</span> are required.
                   </p>
 
@@ -579,22 +573,22 @@ export default function DesignerRegistrationPage() {
                   {/* 02 */}
                   <SectionCard id="drg-collection" no="02" title="Collection" hint="What you design, and the season you want to show in.">
                     <fieldset>
-                      <legend className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55">
-                        Product type <span className="text-[#f5d35e]">*</span>
+                      <legend className="text-sm font-semibold text-black">
+                        Product type <span className="text-[#8f6212]">*</span>
                       </legend>
-                      <p className="mt-1 text-xs text-white/40">Select at least one.</p>
+                      <p className="mt-1 text-sm text-black/70">Select at least one.</p>
                       <div className="mt-4 flex flex-wrap gap-2" role="group" aria-describedby={typeError ? 'drg-type-err' : undefined}>
                         {productTypes.map((t) => {
                           const on = types.includes(t);
                           return (
                             <label
                               key={t}
-                              className={`drg-pill inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2.5 text-sm has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[#f5d35e] ${
-                                on ? 'on border-[#f5d35e] bg-[#f5d35e] text-black' : 'border-white/15 text-white/75'
+                              className={`drg-pill inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2.5 text-sm has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[#8f6212] ${
+                                on ? 'on border-black bg-black text-[#f5d35e]' : 'border-[#cdb98a] bg-white text-black'
                               }`}
                             >
                               <input type="checkbox" name="productTypes" value={t} checked={on} onChange={() => toggleType(t)} className="sr-only" />
-                              <span className={`tick flex h-4 w-4 items-center justify-center rounded-full text-[10px] ${on ? 'bg-black text-[#f5d35e]' : ''}`} aria-hidden="true">
+                              <span className={`tick flex h-4 w-4 items-center justify-center rounded-full text-[10px] ${on ? 'bg-[#f5d35e] text-black' : 'hidden'}`} aria-hidden="true">
                                 ✓
                               </span>
                               {t}
@@ -603,7 +597,7 @@ export default function DesignerRegistrationPage() {
                         })}
                       </div>
                       {typeError ? (
-                        <p id="drg-type-err" className="mt-3 text-xs text-red-300" role="alert">
+                        <p id="drg-type-err" className="mt-3 text-sm text-[#b3261e]" role="alert">
                           {typeError}
                         </p>
                       ) : null}
@@ -614,25 +608,25 @@ export default function DesignerRegistrationPage() {
                     </div>
 
                     <fieldset className="mt-8">
-                      <legend className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55">
-                        Season <span className="text-[#f5d35e]">*</span>
+                      <legend className="text-sm font-semibold text-black">
+                        Season <span className="text-[#8f6212]">*</span>
                       </legend>
                       <div className="mt-4 grid gap-3 sm:grid-cols-2">
                         {seasons.map((s) => (
                           <label
                             key={s.value}
-                            className="group relative flex cursor-pointer items-center gap-4 rounded-2xl border border-white/15 p-4 transition hover:border-[#f5d35e]/60 has-[:checked]:border-[#f5d35e] has-[:checked]:bg-[#f5d35e]/[0.06] has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[#f5d35e]"
+                            className="group relative flex cursor-pointer items-center gap-4 rounded-2xl border border-[#cdb98a] bg-white p-4 transition hover:border-[#8f6212] has-[:checked]:border-black has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[#8f6212]"
                           >
                             <input type="radio" name="season" value={s.value} required defaultChecked className="peer sr-only" />
-                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-white/30 peer-checked:border-[#f5d35e]">
-                              <span className="drg-dot h-2.5 w-2.5 rounded-full bg-[#f5d35e]" />
+                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-black/50 peer-checked:border-black">
+                              <span className="drg-dot h-2.5 w-2.5 rounded-full bg-black" />
                             </span>
                             <span>
                               <span className="bds-d block text-2xl uppercase leading-none">{s.title}</span>
-                              <span className="mt-1 block text-xs text-white/50">{s.note}</span>
+                              <span className="mt-1 block text-sm text-black/75">{s.note}</span>
                             </span>
                             {s.open ? (
-                              <span className="ml-auto rounded-full border border-[#d4af37]/60 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.2em] text-[#f5d35e]" style={{ animation: 'drg-pulse 1.6s infinite' }}>
+                              <span className="ml-auto rounded-full bg-[#f3d568] px-3 py-1 text-xs font-semibold text-black">
                                 Open
                               </span>
                             ) : null}
@@ -659,8 +653,8 @@ export default function DesignerRegistrationPage() {
                   </SectionCard>
 
                   {/* submit */}
-                  <div className="drg-rise flex flex-col gap-4 rounded-[28px] border border-white/10 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-                    <p className="text-xs leading-5 text-white/50">
+                  <div className="drg-rise flex flex-col gap-4 rounded-[28px] border border-[#d4af37]/50 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+                    <p className="text-sm leading-6 text-white/80">
                       By submitting, you agree that the Bharat Designer Show team may contact you about Season 04.
                     </p>
                     <button type="submit" disabled={status === 'sending'} className="drg-cta inline-flex shrink-0 items-center justify-center gap-3 rounded-full px-8 py-4 text-sm font-bold uppercase tracking-[0.15em] text-black disabled:opacity-60">
