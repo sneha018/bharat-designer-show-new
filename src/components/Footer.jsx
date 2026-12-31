@@ -7,8 +7,8 @@ const PHONES = [
 ];
 const emailAddress = 'bharatdesigners26@gmail.com'; // Replace with your real email
 
-/* the official Dreamz logo: public/logo/dreamz-logo.png.webp */
-const DREAMZ_LOGO = '/logo/dreamz-logo.png.webp';
+/* the official Dreamz logo: public/logo/dreamz-production-house.png */
+const DREAMZ_LOGO = '/logo/dreamz-production-house.png';
 const DREAMZ_SITE = 'https://www.dreamzproductionhouse.com/';
 
 const columns = [
@@ -74,7 +74,7 @@ function Social({ list, of }) {
     <ul className="flex flex-wrap gap-2.5">
       {list.filter((s) => s.href).map((s) => (
         <li key={s.name}>
-          <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${of} on ${s.name}`} title={s.name} className="bfm-social flex h-11 w-11 items-center justify-center rounded-full border border-[#c99824]/70 text-[#f5d35e]">
+          <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${of} on ${s.name}`} title={s.name} className="bfm-social flex h-11 w-11 items-center justify-center rounded-full border border-[#c99824]/70 text-[#e3b94a]">
             <svg viewBox="0 0 24 24" className="relative h-[18px] w-[18px] fill-current" aria-hidden="true">
               <path d={icons[s.name]} />
             </svg>
@@ -105,10 +105,8 @@ function Footer() {
         .bfm-social::before { content: ''; position: absolute; inset: -1px; background: linear-gradient(115deg, #b98320, #f3d568 50%, #c99824); transform: translateY(102%); transition: transform .45s cubic-bezier(.16,1,.3,1); }
         .bfm-social:hover, .bfm-social:focus-visible { color: #000; }
         .bfm-social:hover::before, .bfm-social:focus-visible::before { transform: none; }
-        .bfm-dreamz { aspect-ratio: 451 / 128; clip-path: polygon(0 0, 100% 0, 100% 55%, 94.6% 65%, 94.6% 100%, 0 100%); }
-        .bfm-dreamz img { position: absolute; left: -68.96%; top: -61.7%; width: 226.16%; max-width: none; height: auto; }
         /* the big golden name: a soft light passes over it */
-        .bfm-letters { background-image: linear-gradient(105deg, #a87518 0%, #d9ab3c 22%, #c08a22 38%, #fff0b8 50%, #c08a22 62%, #d9ab3c 78%, #a87518 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: bfm-light 9s ease-in-out infinite; }
+        .bfm-letters { background-image: linear-gradient(105deg, #d9a52f 0%, #f3d568 20%, #d9a52f 38%, #fbe9a2 50%, #d9a52f 62%, #f3d568 80%, #d9a52f 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: bfm-light 9s ease-in-out infinite; }
         @keyframes bfm-light { 0%, 25% { background-position: 100% 0; } 75%, 100% { background-position: 0% 0; } }
         @media (prefers-reduced-motion: reduce) { .bfm-link::after, .bfm-social::before { transition: none; } .bfm-letters { animation: none; } }
       `}</style>
@@ -127,7 +125,7 @@ function Footer() {
         <a href="/registration" className="bfm-gold-bg mt-6 inline-block rounded-full px-8 py-3.5 text-sm font-medium text-black transition hover:brightness-110 md:mt-8">
           Register now
         </a>
-        <p className="mt-6 text-[13px] leading-6 text-[#f5d35e] [text-wrap:balance] md:mt-8 md:text-base">Bharat Designer Show – honouring Indian fashion and design.</p>
+        <p className="bfm-gold-text mx-auto mt-6 w-fit text-[13px] leading-6 [text-wrap:balance] md:mt-8 md:text-base">Bharat Designer Show – honouring Indian fashion and design.</p>
       </div>
 
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
@@ -150,7 +148,7 @@ function Footer() {
 
           {columns.map((c, i) => (
             <nav key={c.title} aria-label={c.title} className={`order-3 md:order-none ${i === 0 ? 'row-span-2 md:row-span-1' : ''}`}>
-              <p className="text-[15px] font-medium text-[#f5d35e] md:text-base">{c.title}</p>
+              <p className="bfm-gold-text w-fit text-[15px] font-medium md:text-base">{c.title}</p>
               <ul className="mt-3 space-y-1 text-sm md:mt-4 font-light text-white/80">
                 {c.links.map((l) => (
                   <li key={l.name}>
@@ -165,7 +163,7 @@ function Footer() {
           ))}
 
           <div className="order-2 col-span-2 border-y border-[#c99824]/50 py-7 md:order-none md:col-span-3 md:border-0 md:py-0 lg:col-span-1">
-            <p className="text-[15px] font-medium text-[#f5d35e] md:text-base">Get in touch</p>
+            <p className="bfm-gold-text w-fit text-[15px] font-medium md:text-base">Get in touch</p>
             <ul className="mt-3 flex flex-wrap gap-x-7 gap-y-3 md:mt-5 lg:block lg:space-y-3">
               {PHONES.map((p) => (
                 <li key={p.e164}>
@@ -183,15 +181,12 @@ function Footer() {
           </div>
         </div>
 
-        {/* ── the organiser: the wide logo with its own links ── */}
+        {/* ── the organiser: the logo with its own links ── */}
         <div className="flex flex-col items-center gap-5 border-t border-[#c99824]/50 py-8 md:flex-row md:justify-between md:py-12">
           <div className="flex flex-col items-center gap-3 md:flex-row md:items-center md:gap-8">
             <p className="text-sm font-light text-white/70">Organised by</p>
             <a href={DREAMZ_SITE} target="_blank" rel="noopener noreferrer" aria-label="Dreamz Production House website" className="transition hover:brightness-110">
-              {/* only the logo itself: the people on both sides of the file are left out */}
-              <span className="bfm-dreamz relative block w-[210px] overflow-hidden md:w-[260px]">
-                <img src={DREAMZ_LOGO} alt="Dreamz Production House" loading="lazy" />
-              </span>
+              <img src={DREAMZ_LOGO} alt="Dreamz Production House" className="h-36 w-auto object-contain md:h-40" loading="lazy" />
             </a>
           </div>
           <Social list={dreamzSocials} of="Dreamz Production House" />
@@ -209,7 +204,7 @@ function Footer() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-[1400px] items-center gap-4 px-5 py-5 text-[11px] font-light leading-5 justify-between text-white/60 md:py-6 md:text-xs md:px-10">
           <p>© {new Date().getFullYear()} Bharat Designer Show. All rights reserved.</p>
-          <button type="button" onClick={toTop} className="bfm-link shrink-0 text-xs text-[#f5d35e] md:text-sm">
+          <button type="button" onClick={toTop} className="bfm-link shrink-0 text-xs text-[#e3b94a] md:text-sm">
             Back to top ↑
           </button>
         </div>

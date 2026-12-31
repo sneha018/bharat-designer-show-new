@@ -18,7 +18,7 @@ const drift = ['sb8', 'sc1', 'season31', 'saa8', 'saa4', 'sb10'].map((n) => `/he
    Word for word from the "About us" document. */
 
 const began = [
-  'On 11th January 2025, Bharat Designer Show was founded by its founder and director, Sharad Chaudhary.',
+  'Bharat Designer Show was founded by Sharad Chaudhary, its director. The first season was held on 10th, 11th and 12th January 2025 at Noida Film City.',
   'While India is rich in designers, many struggle to present their designs, establish themselves and engage with the industry, bridging the gap between up-coming designers and the established fashion sector and particularly from outside the sector. We wanted to help bridge that gap and that expanded our vision.',
   'Since starting with the runway, we have developed a broader vision which encompasses designer and college presentations, jewellery and accessories and brand and trade related activity. We believe that the future for fashion events goes well beyond the runway. Yes, people applaud – but a successful career involves much more than that.',
 ];
